@@ -1,4 +1,5 @@
-import { FormEvent, useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import App from "./App";
 import { supabase, supabaseConfigured } from "./lib/supabase";
@@ -14,32 +15,34 @@ export default function AuthGate() {
 
   useEffect(() => {
     if (!supabase) { setLoading(false); return; }
-    supabase.auth.getSession().then(({ data }) => {
+    const client = supabase;
+    client.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setLoading(false);
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    const { data: { subscription } } = client.auth.onAuthStateChange((_event, next) => setSession(next));
     return () => subscription.unsubscribe();
   }, []);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!supabase) return;
+    const client = supabase;
     setBusy(true); setMessage("");
     try {
       if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
+        const { data, error } = await client.auth.signUp({ email: email.trim(), password });
         if (error) throw error;
         setMessage(data.session ? "Account created. Welcome!" : "Check your email to confirm your account, then sign in.");
         if (data.session) setSession(data.session);
       } else if (mode === "reset") {
-        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        const { error } = await client.auth.resetPasswordForEmail(email.trim(), {
           redirectTo: window.location.origin,
         });
         if (error) throw error;
         setMessage("If an account exists for that email, a password reset link has been sent.");
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        const { data, error } = await client.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         setSession(data.session);
       }
@@ -50,7 +53,7 @@ export default function AuthGate() {
 
   if (loading) return <div className="auth-loading">Opening your planner…</div>;
   if (!supabaseConfigured || !supabase) return <div className="auth-screen"><section className="auth-card"><div className="brand-mark auth-mark">ir</div><p className="eyebrow">SETUP REQUIRED</p><h1>Connect your planner</h1><p>Add the Supabase environment variables to your Vercel project before enabling customer sign-in.</p><code>VITE_SUPABASE_URL</code><code>VITE_SUPABASE_ANON_KEY</code></section></div>;
-  if (session) return <><div className="signed-in-bar"><span>Signed in as {session.user.email}</span><button onClick={() => supabase.auth.signOut()}>Sign out</button></div><App /></>;
+  if (session) return <><div className="signed-in-bar"><span>Signed in as {session.user.email}</span><button onClick={() => void supabase.auth.signOut()}>Sign out</button></div><App /></>;
 
   return <div className="auth-screen"><section className="auth-card">
     <div className="brand-mark auth-mark">ir</div>
