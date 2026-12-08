@@ -54,7 +54,7 @@ export default function App(){
   }catch(e:any){Err(e.message||"Could not load your planner.");}finally{L(false);}
  },[]);
  useEffect(()=>{void load()},[load]);
- useEffect(()=>{const on=()=>{Online(true);if(user)void syncPending(user).then(()=>load()).catch((x:any)=>Err(x.message));},off=()=>Online(false);window.addEventListener("online",on);window.addEventListener("offline",off);return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",off);};},[user,load]);
+ useEffect(()=>{const on=()=>{Online(true);if(user)void syncPending(user).then(async(result)=>{Pending(result.remaining);if(result.error)Err("Some offline changes could not sync: "+result.error);else if(result.synced)Msg(result.synced+" offline change(s) synced.");await load();}).catch((x:any)=>Err(x.message));},off=()=>Online(false);window.addEventListener("online",on);window.addEventListener("offline",off);return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",off);};},[user,load]);
  const current=useMemo(()=>tx.filter(t=>t.transaction_date>=(budget?.period_start||month())&&t.transaction_date<=(budget?.period_end||today())),[tx,budget]);
  const periodStart=budget?.period_start||month(),periodEnd=budget?.period_end||today(),inPeriod=(value:string)=>value>=periodStart&&value<=periodEnd;
  const income=current.filter(t=>t.transaction_type==="income").reduce((s,t)=>s+Number(t.amount_minor||0),0),expense=current.filter(t=>t.transaction_type==="expense").reduce((s,t)=>s+Number(t.amount_minor||0),0),refund=current.filter(t=>t.transaction_type==="refund").reduce((s,t)=>s+Number(t.amount_minor||0),0),spent=expense-refund;
