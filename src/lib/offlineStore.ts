@@ -1,7 +1,7 @@
 import { supabase } from "./supabase";
 
 type Row = Record<string, any>;
-type Operation = "insert" | "upsert" | "update" | "delete";
+type Operation = "insert" | "upsert" | "update" | "delete" | "savings_movement" | "debt_payment";
 type Filter = Record<string, string>;
 type Queued = { id:string; userId:string; table:string; operation:Operation; payload:Row|null; filters:Filter; createdAt:string };
 const DB_NAME="itsrealusa-offline-v1", STORE="records", QUEUE="mutations";
@@ -21,8 +21,35 @@ export async function mutateOfflineAware(userId:string,table:string,operation:Op
  await new Promise<void>((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
  return {queued};
 }
+export async function mutateFinancialOfflineAware(userId:string,kind:"savings_movement"|"debt_payment",payload:Row){
+ if(!supabase)throw new Error("Database connection is unavailable.");
+ const rpcName=kind==="savings_movement"?"record_savings_movement":"record_debt_payment";
+ if(navigator.onLine){const {error}=await supabase.rpc(rpcName,payload);if(error){if(!(error instanceof TypeError)&&!/fetch|network|offline|load failed|connection/i.test(error.message))throw error;}else return {queued:false};}
+ const d=await db();
+ const tableA=kind==="savings_movement"?"savings_funds":"debts";
+ const tableB=kind==="savings_movement"?"savings_entries":"debt_payments";
+ const idA=kind==="savings_movement"?payload.p_fund_id:payload.p_debt_id;
+ const amount=Number(kind==="savings_movement"?payload.p_amount_minor:payload.p_principal_minor);
+ const movement=kind==="savings_movement"?payload.p_entry_type==="withdrawal"?-amount:amount:-amount;
+ const read=d.transaction(STORE,"readonly"),s=read.objectStore(STORE);
+ const [a,b]=await Promise.all([request<any>(s.get(userId+":"+tableA)),request<any>(s.get(userId+":"+tableB))]);
+ const rowsA:Row[]=a?.rows||[],rowsB:Row[]=b?.rows||[];
+ const target=rowsA.find(x=>x.id===idA);if(!target)throw new Error("Record is not available in the offline snapshot.");
+ const next=Number(kind==="savings_movement"?target.current_amount_minor:target.current_balance_minor)+movement;
+ if(next<0)throw new Error("This action would make the saved balance negative.");
+ const updatedA=rowsA.map(x=>x.id===idA?(kind==="savings_movement"?{...x,current_amount_minor:next}:{...x,current_balance_minor:next,is_paid_off:next===0}):x);
+ const entry=kind==="savings_movement"?{id:payload.p_entry_id,user_id:userId,fund_id:idA,entry_type:payload.p_entry_type,amount_minor:payload.p_amount_minor,entry_date:payload.p_entry_date,note:payload.p_note||null}:{id:payload.p_payment_id,user_id:userId,debt_id:idA,amount_minor:payload.p_amount_minor,principal_minor:payload.p_principal_minor,interest_minor:payload.p_interest_minor,payment_date:payload.p_payment_date,note:payload.p_note||null};
+ const updatedB=[entry,...rowsB];
+ const tx=d.transaction([STORE,QUEUE],"readwrite"),store=tx.objectStore(STORE);
+ store.put({key:userId+":"+tableA,rows:updatedA,savedAt:new Date().toISOString()});
+ store.put({key:userId+":"+tableB,rows:updatedB,savedAt:new Date().toISOString()});
+ const item:Queued={id:crypto.randomUUID(),userId,table:kind,operation:kind,payload,filters:{},createdAt:new Date().toISOString()};
+ tx.objectStore(QUEUE).put(item);
+ await new Promise<void>((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
+ return {queued:true};
+}
 export async function pendingCount(userId:string){const d=await db(),tx=d.transaction(QUEUE,"readonly"),all=await request<Queued[]>(tx.objectStore(QUEUE).getAll());return all.filter(x=>x.userId===userId).length;}
 export async function syncPending(userId:string){if(!navigator.onLine||!supabase)return {synced:0,remaining:await pendingCount(userId)};const d=await db(),tx=d.transaction(QUEUE,"readonly"),all=await request<Queued[]>(tx.objectStore(QUEUE).getAll()),items=all.filter(x=>x.userId===userId).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));let synced=0;
- for(const item of items){let q:any;if(item.operation==="insert")q=await supabase.from(item.table).upsert(item.payload,{onConflict:"id"});if(item.operation==="upsert")q=await supabase.from(item.table).upsert(item.payload,{onConflict:"user_id,month_start"});if(item.operation==="update")q=await supabase.from(item.table).update(item.payload).match(item.filters);if(item.operation==="delete")q=await supabase.from(item.table).delete().match(item.filters);if(q?.error)break;const d2=await db(),t2=d2.transaction(QUEUE,"readwrite");t2.objectStore(QUEUE).delete(item.id);await new Promise<void>((resolve,reject)=>{t2.oncomplete=()=>resolve();t2.onerror=()=>reject(t2.error);});synced++;}
+ for(const item of items){let q:any;if(item.operation==="savings_movement")q=await supabase.rpc("record_savings_movement",item.payload);if(item.operation==="debt_payment")q=await supabase.rpc("record_debt_payment",item.payload);if(item.operation==="insert")q=await supabase.from(item.table).upsert(item.payload,{onConflict:"id"});if(item.operation==="upsert")q=await supabase.from(item.table).upsert(item.payload,{onConflict:"user_id,month_start"});if(item.operation==="update")q=await supabase.from(item.table).update(item.payload).match(item.filters);if(item.operation==="delete")q=await supabase.from(item.table).delete().match(item.filters);if(q?.error)break;const d2=await db(),t2=d2.transaction(QUEUE,"readwrite");t2.objectStore(QUEUE).delete(item.id);await new Promise<void>((resolve,reject)=>{t2.oncomplete=()=>resolve();t2.onerror=()=>reject(t2.error);});synced++;}
  return {synced,remaining:await pendingCount(userId)};
 }
