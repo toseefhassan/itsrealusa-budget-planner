@@ -16,7 +16,7 @@ export async function mutateOfflineAware(userId:string,table:string,operation:Op
  if(!supabase)throw new Error("Database connection is unavailable.");
  if(operation==="insert"&&payload&&!payload.id)payload={...payload,id:crypto.randomUUID()};
  let result:any;
- switch(operation){case "insert":result=await supabase.from(table).insert(payload);break;case "upsert":result=await supabase.from(table).upsert(payload,{onConflict:"user_id,month_start"});break;case "update":result=await supabase.from(table).update(payload).match(filters);break;case "delete":result=await supabase.from(table).delete().match(filters);break;default:throw new Error("Unsupported database operation.");}
+ switch(operation){case "insert":result=await supabase.from(table).insert(payload);break;case "upsert":if(table!=="monthly_notes")throw new Error("Upsert is only supported for monthly notes.");result=await supabase.from(table).upsert(payload,{onConflict:"user_id,month_start"});break;case "update":result=await supabase.from(table).update(payload).match(filters);break;case "delete":result=await supabase.from(table).delete().match(filters);break;default:throw new Error("Unsupported database operation.");}
  if(result.error)throw result.error;return {queued:false};
 }
 export async function mutateFinancialOfflineAware(userId:string,kind:"savings_movement"|"debt_payment",payload:Row){
