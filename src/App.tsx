@@ -29,7 +29,7 @@ export default function App(){
    }
    Pending(await pendingCount(uid));
   }catch(e:any){Err(e.message||"Could not load your planner.");}finally{L(false);}
- },[user]);
+ },[]);
  useEffect(()=>{void load()},[load]);
  useEffect(()=>{const on=()=>{Online(true);if(user)void syncPending(user).then(()=>load()).catch((x:any)=>Err(x.message));},off=()=>Online(false);window.addEventListener("online",on);window.addEventListener("offline",off);return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",off);};},[user,load]);
  const current=useMemo(()=>tx.filter(t=>t.transaction_date>=(budget?.period_start||month())&&t.transaction_date<=(budget?.period_end||today())),[tx,budget]);
