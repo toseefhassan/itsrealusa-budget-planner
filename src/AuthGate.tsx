@@ -26,7 +26,7 @@ export default function AuthGate() {
    if(data.session){if(!navigator.onLine){if(alive)setActivated(localStorage.getItem("itsrealusa-entitlement:"+data.session.user.id)==="active");}else{const {data:ent}=await client.from("entitlements").select("status").eq("user_id",data.session.user.id).eq("status","active").maybeSingle();if(alive){setActivated(Boolean(ent));if(ent)localStorage.setItem("itsrealusa-entitlement:"+data.session.user.id,"active");}}}
    if(alive)setLoading(false);
   });
-  const {data:{subscription}}=client.auth.onAuthStateChange((_event,next)=>{setSession(next);if(!next){setActivated(false);setLoading(false);}else{setChecking(true);setTimeout(()=>{void client.from("entitlements").select("status").eq("user_id",next.user.id).eq("status","active").maybeSingle().then(({data})=>{setActivated(Boolean(data));if(data)localStorage.setItem("itsrealusa-entitlement:"+next.user.id,"active");setChecking(false);});},0);}});
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,next)=>{setSession(next);if(!next){setActivated(false);setLoading(false);}else if(!navigator.onLine){setActivated(localStorage.getItem("itsrealusa-entitlement:"+next.user.id)==="active");setChecking(false);}else{setChecking(true);setTimeout(()=>{void client.from("entitlements").select("status").eq("user_id",next.user.id).eq("status","active").maybeSingle().then(({data,error})=>{if(!error){setActivated(Boolean(data));if(data)localStorage.setItem("itsrealusa-entitlement:"+next.user.id,"active");}else setActivated(localStorage.getItem("itsrealusa-entitlement:"+next.user.id)==="active");setChecking(false);});},0);}});
   return()=>{alive=false;subscription.unsubscribe();};
  },[client]);
 
