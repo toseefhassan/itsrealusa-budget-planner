@@ -49,7 +49,37 @@ export async function mutateFinancialOfflineAware(userId:string,kind:"savings_mo
  return {queued:true};
 }
 export async function pendingCount(userId:string){const d=await db(),tx=d.transaction(QUEUE,"readonly"),all=await request<Queued[]>(tx.objectStore(QUEUE).getAll());return all.filter(x=>x.userId===userId).length;}
-export async function syncPending(userId:string){if(!navigator.onLine||!supabase)return {synced:0,remaining:await pendingCount(userId)};const d=await db(),tx=d.transaction(QUEUE,"readonly"),all=await request<Queued[]>(tx.objectStore(QUEUE).getAll()),items=all.filter(x=>x.userId===userId).sort((a,b)=>a.createdAt.localeCompare(b.createdAt));let synced=0;
- for(const item of items){let q:any;if(item.operation==="savings_movement")q=await supabase.rpc("record_savings_movement",item.payload);if(item.operation==="debt_payment")q=await supabase.rpc("record_debt_payment",item.payload);if(item.operation==="insert")q=await supabase.from(item.table).upsert(item.payload,{onConflict:"id"});if(item.operation==="upsert")q=await supabase.from(item.table).upsert(item.payload,{onConflict:"user_id,month_start"});if(item.operation==="update")q=await supabase.from(item.table).update(item.payload).match(item.filters);if(item.operation==="delete")q=await supabase.from(item.table).delete().match(item.filters);if(q?.error)break;const d2=await db(),t2=d2.transaction(QUEUE,"readwrite");t2.objectStore(QUEUE).delete(item.id);await new Promise<void>((resolve,reject)=>{t2.oncomplete=()=>resolve();t2.onerror=()=>reject(t2.error);});synced++;}
- return {synced,remaining:await pendingCount(userId)};
+let syncing:Promise<{synced:number;remaining:number;error?:string}>|null=null;
+export async function syncPending(userId:string){
+ if(syncing)return syncing;
+ syncing=(async()=>{
+  if(!navigator.onLine||!supabase)return {synced:0,remaining:await pendingCount(userId)};
+  const d=await db(),read=d.transaction(QUEUE,"readonly"),all=await request<Queued[]>(read.objectStore(QUEUE).getAll());
+  const items=all.filter(x=>x.userId===userId).sort((a,b)=>a.createdAt.localeCompare(b.createdAt)||a.id.localeCompare(b.id));
+  let synced=0,errorMessage:string|undefined;
+  for(const item of items){
+   try{
+    let result:any;
+    switch(item.operation){
+     case "savings_movement": result=await supabase.rpc("record_savings_movement",item.payload);break;
+     case "debt_payment": result=await supabase.rpc("record_debt_payment",item.payload);break;
+     case "insert": result=await supabase.from(item.table).upsert(item.payload,{onConflict:"id"});break;
+     case "upsert": result=await supabase.from(item.table).upsert(item.payload,{onConflict:"user_id,month_start"});break;
+     case "update": result=await supabase.from(item.table).update(item.payload).match(item.filters);break;
+     case "delete": result=await supabase.from(item.table).delete().match(item.filters);break;
+     default: throw new Error("Unsupported queued operation.");
+    }
+    if(result?.error)throw result.error;
+    const removeDb=await db(),removeTx=removeDb.transaction(QUEUE,"readwrite");
+    removeTx.objectStore(QUEUE).delete(item.id);
+    await new Promise<void>((resolve,reject)=>{removeTx.oncomplete=()=>resolve();removeTx.onerror=()=>reject(removeTx.error);removeTx.onabort=()=>reject(removeTx.error);});
+    synced++;
+   }catch(e:any){
+    errorMessage=e?.message||"Sync paused because a queued change could not be saved.";
+    break;
+   }
+  }
+  return {synced,remaining:await pendingCount(userId),...(errorMessage?{error:errorMessage}:{})};
+ })();
+ try{return await syncing;}finally{syncing=null;}
 }
