@@ -9,7 +9,7 @@ self.addEventListener("fetch",event=>{
  if(url.origin!==self.location.origin)return;
  if(url.pathname.startsWith("/rest/")||url.pathname.startsWith("/auth/")||url.pathname.startsWith("/functions/"))return;
  if(request.mode==="navigate"){
-  event.respondWith(fetch(request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put("/index.html",copy));}return response;}).catch(()=>caches.match("/offline.html").then(page=>page||caches.match("/index.html"))));
+  event.respondWith(fetch(request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put("/index.html",copy));}return response;}).catch(()=>caches.match("/index.html").then(page=>page||caches.match("/offline.html"))));
   return;
  }
  if(url.pathname.startsWith("/assets/")||["/manifest.webmanifest","/favicon.svg","/icons/icon-192.svg","/icons/icon-512.svg"].includes(url.pathname)){
