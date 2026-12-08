@@ -23,10 +23,10 @@ export default function AuthGate() {
   client.auth.getSession().then(async({data})=>{
    if(!alive)return;
    setSession(data.session);
-   if(data.session){const {data:ent}=await client.from("entitlements").select("status").eq("user_id",data.session.user.id).eq("status","active").maybeSingle();if(alive)setActivated(Boolean(ent));}
+   if(data.session){if(!navigator.onLine){if(alive)setActivated(localStorage.getItem("itsrealusa-entitlement:"+data.session.user.id)==="active");}else{const {data:ent}=await client.from("entitlements").select("status").eq("user_id",data.session.user.id).eq("status","active").maybeSingle();if(alive){setActivated(Boolean(ent));if(ent)localStorage.setItem("itsrealusa-entitlement:"+data.session.user.id,"active");}}}
    if(alive)setLoading(false);
   });
-  const {data:{subscription}}=client.auth.onAuthStateChange((_event,next)=>{setSession(next);if(!next){setActivated(false);setLoading(false);}else{setChecking(true);setTimeout(()=>{void client.from("entitlements").select("status").eq("user_id",next.user.id).eq("status","active").maybeSingle().then(({data})=>{setActivated(Boolean(data));setChecking(false);});},0);}});
+  const {data:{subscription}}=client.auth.onAuthStateChange((_event,next)=>{setSession(next);if(!next){setActivated(false);setLoading(false);}else{setChecking(true);setTimeout(()=>{void client.from("entitlements").select("status").eq("user_id",next.user.id).eq("status","active").maybeSingle().then(({data})=>{setActivated(Boolean(data));if(data)localStorage.setItem("itsrealusa-entitlement:"+next.user.id,"active");setChecking(false);});},0);}});
   return()=>{alive=false;subscription.unsubscribe();};
  },[client]);
 
@@ -35,7 +35,7 @@ export default function AuthGate() {
   try{
    if(mode==="signup"){const {data,error}=await client.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:window.location.origin}});if(error)throw error;setMessage(data.session?"Account created. Welcome!":"Check your email to confirm your account, then sign in.");if(data.session)setSession(data.session);}
    else if(mode==="reset"){const {error}=await client.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin});if(error)throw error;setMessage("If an account exists, a password reset link has been sent.");}
-   else{const {data,error}=await client.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;setSession(data.session);const {data:ent,error:ee}=await client.from("entitlements").select("status").eq("user_id",data.user.id).eq("status","active").maybeSingle();if(ee)throw ee;setActivated(Boolean(ent));}
+   else{const {data,error}=await client.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;setSession(data.session);const {data:ent,error:ee}=await client.from("entitlements").select("status").eq("user_id",data.user.id).eq("status","active").maybeSingle();if(ee)throw ee;setActivated(Boolean(ent));if(ent)localStorage.setItem("itsrealusa-entitlement:"+data.user.id,"active");}
   }catch(err){setMessage(err instanceof Error?err.message:"Something went wrong.");}finally{setBusy(false);}
  }
  async function redeem(e:FormEvent){
