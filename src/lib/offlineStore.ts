@@ -49,10 +49,10 @@ export async function mutateFinancialOfflineAware(userId:string,kind:"savings_mo
  return {queued:true};
 }
 export async function pendingCount(userId:string){const d=await db(),tx=d.transaction(QUEUE,"readonly"),all=await request<Queued[]>(tx.objectStore(QUEUE).getAll());return all.filter(x=>x.userId===userId).length;}
-let syncing:Promise<{synced:number;remaining:number;error?:string}>|null=null;
+const syncing=new Map<string,Promise<{synced:number;remaining:number;error?:string}>>();
 export async function syncPending(userId:string){
- if(syncing)return syncing;
- syncing=(async()=>{
+ const active=syncing.get(userId);if(active)return active;
+ const task=(async()=>{
   if(!navigator.onLine||!supabase)return {synced:0,remaining:await pendingCount(userId)};
   const d=await db(),read=d.transaction(QUEUE,"readonly"),all=await request<Queued[]>(read.objectStore(QUEUE).getAll());
   const items=all.filter(x=>x.userId===userId).sort((a,b)=>a.createdAt.localeCompare(b.createdAt)||a.id.localeCompare(b.id));
@@ -81,5 +81,6 @@ export async function syncPending(userId:string){
   }
   return {synced,remaining:await pendingCount(userId),...(errorMessage?{error:errorMessage}:{})};
  })();
- try{return await syncing;}finally{syncing=null;}
+ syncing.set(userId,task);
+ try{return await task;}finally{if(syncing.get(userId)===task)syncing.delete(userId);}
 }
