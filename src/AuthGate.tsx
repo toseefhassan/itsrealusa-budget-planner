@@ -33,7 +33,7 @@ export default function AuthGate() {
  async function submit(e:FormEvent){
   e.preventDefault();if(!client)return;setBusy(true);setMessage("");
   try{
-   if(mode==="signup"){const {data,error}=await client.auth.signUp({email:email.trim(),password});if(error)throw error;setMessage(data.session?"Account created. Welcome!":"Check your email to confirm your account, then sign in.");if(data.session)setSession(data.session);}
+   if(mode==="signup"){const {data,error}=await client.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:window.location.origin}});if(error)throw error;setMessage(data.session?"Account created. Welcome!":"Check your email to confirm your account, then sign in.");if(data.session)setSession(data.session);}
    else if(mode==="reset"){const {error}=await client.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin});if(error)throw error;setMessage("If an account exists, a password reset link has been sent.");}
    else{const {data,error}=await client.auth.signInWithPassword({email:email.trim(),password});if(error)throw error;setSession(data.session);const {data:ent,error:ee}=await client.from("entitlements").select("status").eq("user_id",data.user.id).eq("status","active").maybeSingle();if(ee)throw ee;setActivated(Boolean(ent));}
   }catch(err){setMessage(err instanceof Error?err.message:"Something went wrong.");}finally{setBusy(false);}
