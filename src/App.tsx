@@ -1,211 +1,82 @@
-import { useMemo, useState } from "react";
-import {
-  LayoutDashboard, Sun, Wallet, ReceiptText, Mail, CalendarDays,
-  PiggyBank, Target, CreditCard, ChartNoAxesCombined, Settings,
-  Plus, Bell, Search, ChevronDown, ArrowUpRight, ArrowDownRight,
-  MoreHorizontal, Coffee, ShoppingBasket, Car, House, Heart,
-  X, Check, Sparkles, Menu
-} from "lucide-react";
-
-type Transaction = {
-  id: number;
-  title: string;
-  category: string;
-  date: string;
-  amount: number;
-  kind: "expense" | "income";
-  icon: "home" | "basket" | "car" | "coffee" | "heart";
-};
-
-const initialTransactions: Transaction[] = [
-  { id: 1, title: "Weekly groceries", category: "Groceries", date: "Today · 10:24 AM", amount: 68.42, kind: "expense", icon: "basket" },
-  { id: 2, title: "Coffee with Mia", category: "Dining out", date: "Today · 8:15 AM", amount: 8.50, kind: "expense", icon: "coffee" },
-  { id: 3, title: "Paycheck", category: "Main job", date: "Yesterday", amount: 1850, kind: "income", icon: "heart" },
-  { id: 4, title: "Electric bill", category: "Utilities", date: "Dec 5", amount: 74.20, kind: "expense", icon: "home" },
-];
-
-const navItems = [
-  { label: "Overview", items: [{ name: "Home", icon: LayoutDashboard }, { name: "Today", icon: Sun }] },
-  { label: "YOUR MONEY", items: [{ name: "Monthly Budget", icon: Wallet }, { name: "Transactions", icon: ReceiptText }, { name: "Envelopes", icon: Mail }, { name: "Calendar", icon: CalendarDays }] },
-  { label: "YOUR PLANS", items: [{ name: "Savings", icon: PiggyBank }, { name: "Goals", icon: Target }, { name: "Debt", icon: CreditCard }, { name: "Yearly Review", icon: ChartNoAxesCombined }] },
-];
-
-function money(value: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+import {useCallback,useEffect,useMemo,useState} from "react";
+import type {FormEvent} from "react";
+import {LayoutDashboard,Sun,Wallet,ReceiptText,Mail,CalendarDays,PiggyBank,Target,CreditCard,ChartNoAxesCombined,Settings,Plus,Search,Trash2,Download,RefreshCw,X,Check,Sparkles,Menu,ArrowUpRight,ArrowDownRight} from "lucide-react";
+import {supabase} from "./lib/supabase";
+type R=Record<string,any>;
+const pages=["Home","Today","Monthly Budget","Transactions","Envelopes","Calendar","Savings","Goals","Debt","Yearly Review","Settings"];
+const nav=[["Overview","Home","Today"],["YOUR MONEY","Monthly Budget","Transactions","Envelopes","Calendar"],["YOUR PLANS","Savings","Goals","Debt","Yearly Review"]];
+const icons:any={Home:LayoutDashboard,Today:Sun,"Monthly Budget":Wallet,Transactions:ReceiptText,Envelopes:Mail,Calendar:CalendarDays,Savings:PiggyBank,Goals:Target,Debt:CreditCard,"Yearly Review":ChartNoAxesCombined,Settings};
+const tables:any={Transactions:"transactions",Envelopes:"envelopes",Calendar:"calendar_events",Savings:"savings_funds",Goals:"goals",Debt:"debts"};
+const today=()=>new Date().toISOString().slice(0,10), month=()=>today().slice(0,7)+"-01", cents=(v:any)=>Math.round(Number(v)*100), dollars=(v:any,c="USD")=>new Intl.NumberFormat(undefined,{style:"currency",currency:c}).format(Number(v||0)/100), date=(v:string)=>v?new Date(v+"T12:00:00").toLocaleDateString():"";
+export default function App(){
+ const [active,A]=useState("Home"),[mobile,M]=useState(false),[user,U]=useState(""),[profile,P]=useState<R|null>(null),[budget,B]=useState<R|null>(null),[tx,T]=useState<R[]>([]),[cats,C]=useState<R[]>([]),[env,E]=useState<R[]>([]),[events,V]=useState<R[]>([]),[funds,F]=useState<R[]>([]),[goals,G]=useState<R[]>([]),[debts,D]=useState<R[]>([]),[loading,L]=useState(true),[error,Err]=useState(""),[message,Msg]=useState(""),[modal,Modal]=useState(false),[form,Form]=useState<R>({}),[search,S]=useState(""),[busy,Busy]=useState(false),[note,N]=useState("");
+ const currency=profile?.currency_code||"USD";
+ const load=useCallback(async()=>{
+  if(!supabase)return;L(true);Err("");
+  try{
+   const {data:{user:u},error:ue}=await supabase.auth.getUser();if(ue)throw ue;if(!u)throw Error("Please sign in again.");U(u.id);
+   const qs=await Promise.all([
+    supabase.from("profiles").select("*").eq("id",u.id).maybeSingle(),
+    supabase.from("budgets").select("*").eq("user_id",u.id).order("created_at",{ascending:false}).limit(1).maybeSingle(),
+    supabase.from("transactions").select("*").eq("user_id",u.id).order("transaction_date",{ascending:false}).limit(500),
+    supabase.from("budget_categories").select("*").eq("user_id",u.id).order("sort_order"),
+    supabase.from("envelopes").select("*").eq("user_id",u.id).is("archived_at",null),
+    supabase.from("calendar_events").select("*").eq("user_id",u.id).order("event_date"),
+    supabase.from("savings_funds").select("*").eq("user_id",u.id).eq("is_archived",false),
+    supabase.from("goals").select("*").eq("user_id",u.id),
+    supabase.from("debts").select("*").eq("user_id",u.id),
+    supabase.from("monthly_notes").select("*").eq("user_id",u.id).eq("month_start",month()).maybeSingle()
+   ]);
+   const bad=qs.find(q=>q.error);if(bad?.error)throw bad.error;
+   P(qs[0].data);B(qs[1].data);T(qs[2].data||[]);C(qs[3].data||[]);E(qs[4].data||[]);V(qs[5].data||[]);F(qs[6].data||[]);G(qs[7].data||[]);D(qs[8].data||[]);N(qs[9].data?.note||"");
+   if(!qs[1].data){
+    const start=month(),end=new Date(new Date(start+"T12:00:00").getFullYear(),new Date(start+"T12:00:00").getMonth()+1,0).toISOString().slice(0,10);
+    const {data:b,error:be}=await supabase.from("budgets").insert({user_id:u.id,name:"My budget",period_start:start,period_end:end,currency_code:qs[0].data?.currency_code||"USD",starting_balance_minor:0}).select().single();if(be)throw be;B(b);
+    const names=["Housing","Groceries","Transportation","Utilities","Dining out","Personal","Health","Subscriptions","Other"];
+    const {data:cc,error:ce}=await supabase.from("budget_categories").insert(names.map((name,i)=>({user_id:u.id,budget_id:b.id,name,category_type:"expense",sort_order:i}))).select();if(ce)throw ce;C(cc||[]);
+   }
+  }catch(e:any){Err(e.message||"Could not load your planner.");}finally{L(false);}
+ },[]);
+ useEffect(()=>{void load()},[load]);
+ const current=useMemo(()=>tx.filter(t=>t.transaction_date>=(budget?.period_start||month())&&t.transaction_date<=(budget?.period_end||today())),[tx,budget]);
+ const income=current.filter(t=>t.transaction_type==="income").reduce((s,t)=>s+t.amount_minor,0),expense=current.filter(t=>t.transaction_type==="expense").reduce((s,t)=>s+t.amount_minor,0),refund=current.filter(t=>t.transaction_type==="refund").reduce((s,t)=>s+t.amount_minor,0),spent=expense-refund,available=Number(budget?.starting_balance_minor||0)+income-spent;
+ const filtered=tx.filter(t=>(t.description||"").toLowerCase().includes(search.toLowerCase()));
+ const rows:any=active==="Transactions"?filtered:active==="Envelopes"?env:active==="Calendar"?events:active==="Savings"?funds:active==="Goals"?goals:active==="Debt"?debts:[];
+ function add(){Form({description:"",amount:"",transaction_type:"expense",transaction_date:today(),category:cats[0]?.name||"Groceries",name:"",title:"",event_type:"bill",event_date:today(),target:"",current:"0",balance:"",apr:"",minimum:"",due_day:""});Modal(true);}
+ async function save(e:FormEvent){e.preventDefault();if(!supabase)return;Busy(true);Err("");
+  try{let table=tables[active],p:any={user_id:user};
+   if(active==="Transactions")p={...p,budget_id:budget?.id,category_id:cats.find(c=>c.name===form.category)?.id||null,transaction_type:form.transaction_type,amount_minor:cents(form.amount),currency_code:currency,description:form.description,transaction_date:form.transaction_date};
+   if(active==="Envelopes")p={...p,budget_id:budget?.id,name:form.name,target_amount_minor:cents(form.target||0),rollover_enabled:true};
+   if(active==="Calendar")p={...p,title:form.title,event_type:form.event_type,event_date:form.event_date,amount_minor:form.amount?cents(form.amount):null};
+   if(active==="Savings")p={...p,name:form.name,target_amount_minor:cents(form.target),current_amount_minor:cents(form.current||0),target_date:form.target_date||null};
+   if(active==="Goals")p={...p,name:form.name,target_amount_minor:cents(form.target),current_amount_minor:cents(form.current||0),target_date:form.target_date||null,notes:form.notes||null};
+   if(active==="Debt")p={...p,name:form.name,original_balance_minor:cents(form.balance),current_balance_minor:cents(form.balance),apr_basis_points:Math.round(Number(form.apr||0)*100),minimum_payment_minor:cents(form.minimum||0),due_day:form.due_day?Number(form.due_day):null};
+   const {error:e2}=await supabase.from(table).insert(p);if(e2)throw e2;Modal(false);Msg("Saved to your account.");await load();
+  }catch(e:any){Err(e.message||"Could not save.");}finally{Busy(false);}
+ }
+ async function del(table:string,id:string){if(!supabase||!confirm("Delete this item?"))return;const {error:e}=await supabase.from(table).delete().eq("id",id);if(e)Err(e.message);else{Msg("Deleted.");await load();}}
+ async function saveNote(){if(!supabase)return;const {error:e}=await supabase.from("monthly_notes").upsert({user_id:user,month_start:month(),note:note},{onConflict:"user_id,month_start"});if(e)Err(e.message);else Msg("Note saved.");}
+ async function exportBackup(){if(!supabase)return;const names=["profiles","budgets","income_sources","paychecks","budget_categories","envelopes","transactions","recurring_rules","calendar_events","savings_funds","savings_entries","goals","debts","debt_payments","monthly_notes"];const out:any={exported_at:new Date().toISOString(),version:1};for(const n of names){const {data,error:e}=await supabase.from(n).select("*").eq(n==="profiles"?"id":"user_id",user);if(e)throw e;out[n]=data||[];}const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));a.href=url;a.download="itsrealusa-budget-backup.json";a.click();URL.revokeObjectURL(url);}
+ if(loading)return <div className="auth-loading">Opening your planner…</div>;
+ const title=active==="Home"?"Your money, at a glance.":active==="Today"?"A little clarity for today.":active;
+ return <div className="app-shell"><aside className={"sidebar "+(mobile?"sidebar-open":"")}><div className="brand"><div className="brand-mark">ir</div><div><div className="brand-name">ITSREALUSA</div><div className="brand-caption">THE BUDGET PLANNER</div></div><button className="mobile-close icon-button" onClick={()=>M(false)}><X/></button></div><div className="workspace-label">YOUR WORKSPACE</div><div className="nav-groups">{nav.map(group=><div className="nav-group" key={group[0]}><div className="nav-label">{group[0]}</div>{group.slice(1).map(n=>{const I=icons[n];return <button key={n} className={"nav-link "+(active===n?"active":"")} onClick={()=>{A(n);M(false);}}><I size={18}/><span>{n}</span></button>})}</div>)}</div><div className="sidebar-bottom"><button className={"nav-link "+(active==="Settings"?"active":"")} onClick={()=>A("Settings")}><Settings/><span>Settings</span></button><div className="profile"><div className="avatar">{(profile?.display_name||"M").slice(0,1)}</div><div className="profile-copy"><strong>{profile?.display_name||"My planner"}</strong><span>{currency} workspace</span></div></div></div></aside>
+ <main className="main-area"><header className="topbar"><button className="mobile-menu icon-button" onClick={()=>M(true)}><Menu/></button><div className="breadcrumb">My workspace <span>/</span> <strong>{active}</strong></div><div className="top-actions"><button className="icon-button" onClick={()=>void load()}><RefreshCw size={17}/></button><div className="top-avatar">M</div></div></header><div className="content">
+ <section className="welcome-row"><div><div className="eyebrow"><Sparkles size={13}/> YOUR FINANCIAL SPACE</div><h1>{title}</h1><p>A little clarity goes a long way. Your saved numbers, in one calm place.</p></div><div className="welcome-actions"><span className="period-button">{new Date().toLocaleDateString(undefined,{month:"long",year:"numeric"})}</span>{tables[active]&&<button className="primary-button" onClick={add}><Plus size={17}/> Add {active==="Transactions"?"transaction":active==="Calendar"?"event":active==="Savings"?"fund":active.slice(0,-1).toLowerCase()}</button>}</div></section>
+ {error&&<div className="auth-message">{error}</div>}{message&&<div className="auth-message success-message">{message}</div>}
+ {(active==="Home"||active==="Today")&&<><section className="summary-grid"><article className="summary-card balance-card"><div className="card-top"><span>AVAILABLE TO SPEND</span><Wallet/></div><div className="big-number">{dollars(available,currency)}</div><div className="card-foot">Calculated from your saved transactions</div></article><article className="summary-card"><div className="card-top">INCOME THIS MONTH <ArrowDownRight/></div><div className="big-number">{dollars(income,currency)}</div><div className="card-foot">Recorded income</div></article><article className="summary-card"><div className="card-top">SPENT THIS MONTH <ArrowUpRight/></div><div className="big-number">{dollars(spent,currency)}</div><div className="card-foot">Expenses less refunds</div></article></section>
+ <section className="middle-grid"><article className="panel"><div className="panel-heading"><div><h2>Category activity</h2><p>Spending in your budget period</p></div><button className="text-button" onClick={()=>A("Monthly Budget")}>Budget details</button></div>{cats.map(c=>{const v=current.filter(t=>t.category_id===c.id&&(t.transaction_type==="expense"||t.transaction_type==="refund")).reduce((s,t)=>s+(t.transaction_type==="refund"?-t.amount_minor:t.amount_minor),0);return <div className="category-row" key={c.id}><span className="category-dot dot-rose"/><span>{c.name}</span><strong>{dollars(v,currency)}</strong></div>})}{!cats.length&&<p className="muted-empty">Categories will appear here.</p>}</article><article className="panel"><div className="panel-heading"><div><h2>Coming up</h2><p>Upcoming calendar items</p></div><button className="text-button" onClick={()=>A("Calendar")}>Calendar</button></div>{events.filter(v=>v.event_date>=today()&&!v.is_completed).slice(0,5).map(v=><div className="bill-item" key={v.id}><div className="bill-date"><strong>{new Date(v.event_date+"T12:00:00").getDate()}</strong><span>{v.event_date.slice(5,7)}</span></div><div className="bill-copy"><strong>{v.title}</strong><span>{v.event_type}</span></div><strong>{v.amount_minor?dollars(v.amount_minor,currency):date(v.event_date)}</strong></div>)}{!events.length&&<p className="muted-empty">No upcoming events. Add a bill or payday.</p>}</article></section>
+ <section className="bottom-grid"><article className="panel"><div className="panel-heading"><div><h2>Recent transactions</h2><p>Your latest money moves</p></div><button className="text-button" onClick={()=>A("Transactions")}>See all</button></div>{tx.slice(0,6).map(t=><div className="transaction-row" key={t.id}><div className="transaction-icon"><ReceiptText size={17}/></div><div className="transaction-copy"><strong>{t.description}</strong><span>{date(t.transaction_date)}</span></div><strong className="transaction-amount">{dollars(t.amount_minor,currency)}</strong></div>)}{!tx.length&&<p className="muted-empty">Your first transaction is a good place to start.</p>}</article><article className="panel"><div className="panel-heading"><div><h2>Savings little by little</h2><p>Your savings funds</p></div><PiggyBank/></div>{funds.map(f=><div className="savings-fund-row" key={f.id}><strong>{f.name}</strong><span>{dollars(f.current_amount_minor,currency)} / {dollars(f.target_amount_minor,currency)}</span><div className="progress-track"><div className="progress-fill savings-fill" style={{width:Math.min(100,f.current_amount_minor/f.target_amount_minor*100)+"%"}}/></div></div>)}{!funds.length&&<p className="muted-empty">Create a fund for something important to you.</p>}</article></section><article className="panel note-panel"><h2>Monthly brain-dump</h2><p>Notes, reminders, and money thoughts—no judgment.</p><textarea rows={3} value={note} onChange={e=>N(e.target.value)} placeholder="What do you want to remember this month?"/><button className="outline-button" onClick={()=>void saveNote()}>Save note</button></article></>}
+ {active==="Monthly Budget"&&<section className="panel"><div className="panel-heading"><div><h2>Your monthly budget</h2><p>Starting balance and actual recorded activity.</p></div></div><div className="budget-metrics"><div><span>Starting balance</span><strong>{dollars(budget?.starting_balance_minor,currency)}</strong></div><div><span>Income</span><strong>{dollars(income,currency)}</strong></div><div><span>Expenses</span><strong>{dollars(spent,currency)}</strong></div><div><span>Available</span><strong>{dollars(available,currency)}</strong></div></div><p className="muted-empty">Category targets and paycheck planning are next in the budget build.</p></section>}
+ {tables[active]&&<section className="panel data-panel"><div className="panel-heading"><div><h2>{active}</h2><p>Saved in your private account.</p></div>{active==="Transactions"&&<div className="search-field"><Search size={15}/><input value={search} onChange={e=>S(e.target.value)} placeholder="Search"/></div>}</div>{rows.map((r:R)=><div className="data-row" key={r.id}><div className="data-main"><strong>{r.description||r.name||r.title}</strong><span>{active==="Transactions"?date(r.transaction_date):active==="Calendar"?r.event_type+" · "+date(r.event_date):active==="Debt"?"APR "+(r.apr_basis_points/100)+"%":active==="Envelopes"?"Planned "+dollars(r.target_amount_minor,currency):"Target "+dollars(r.target_amount_minor,currency)}</span></div><strong>{active==="Transactions"||active==="Calendar"?dollars(r.amount_minor,currency):active==="Debt"?dollars(r.current_balance_minor,currency):dollars(r.current_amount_minor||r.target_amount_minor,currency)}</strong><button className="icon-button delete-button" onClick={()=>void del(tables[active],r.id)}><Trash2 size={15}/></button></div>)}{!rows.length&&<div className="empty-state"><Sparkles/><strong>Nothing here yet.</strong><span>Add your first {active==="Transactions"?"transaction":active==="Calendar"?"event":active==="Savings"?"savings fund":active==="Debt"?"debt":active.slice(0,-1).toLowerCase()} to get started.</span></div>}</section>}
+ {active==="Yearly Review"&&<section className="panel"><div className="panel-heading"><div><h2>Your financial snapshot</h2><p>Totals from the records you've entered.</p></div><button className="primary-button" onClick={()=>void exportBackup().catch((e:any)=>Err(e.message))}><Download size={15}/> Download backup</button></div><div className="budget-metrics"><div><span>Income recorded</span><strong>{dollars(tx.filter(t=>t.transaction_type==="income").reduce((s,t)=>s+t.amount_minor,0),currency)}</strong></div><div><span>Expenses recorded</span><strong>{dollars(tx.filter(t=>t.transaction_type==="expense").reduce((s,t)=>s+t.amount_minor,0),currency)}</strong></div><div><span>Transactions</span><strong>{tx.length}</strong></div><div><span>Current debt</span><strong>{dollars(debts.reduce((s,d)=>s+d.current_balance_minor,0),currency)}</strong></div></div><p className="muted-empty">This is a record-based summary, not a bank reconciliation or tax statement.</p></section>}
+ {active==="Settings"&&<section className="panel settings-panel"><h2>Planner settings</h2><label>Display name<input value={profile?.display_name||""} onChange={e=>P(p=>({...p,display_name:e.target.value}))} onBlur={()=>void supabase?.from("profiles").update({display_name:profile?.display_name}).eq("id",user)}/></label><label>Currency<select value={currency} onChange={async e=>{const {error:x}=await supabase!.from("profiles").update({currency_code:e.target.value}).eq("id",user);if(x)Err(x.message);else await load();}}><option value="USD">USD — US Dollar</option><option value="CAD">CAD — Canadian Dollar</option><option value="GBP">GBP — Pound Sterling</option><option value="EUR">EUR — Euro</option><option value="AUD">AUD — Australian Dollar</option><option value="PKR">PKR — Pakistani Rupee</option></select></label><button className="outline-button" onClick={()=>void exportBackup().catch((e:any)=>Err(e.message))}><Download size={15}/> Download my data</button><button className="outline-button" onClick={()=>void load()}><RefreshCw size={15}/> Refresh</button></section>}
+ <footer className="footer"><span>Made with care by ITSREALUSA</span><span>A calmer way to plan your money ♡</span></footer></div></main>
+ {modal&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)Modal(false)}}><form className="transaction-modal" onSubmit={save}><div className="modal-heading"><div><span className="eyebrow">QUICK ENTRY</span><h2>Add to {active}</h2></div><button type="button" className="icon-button" onClick={()=>Modal(false)}><X/></button></div>
+ {active==="Transactions"&&<><label>Type<select value={form.transaction_type} onChange={e=>Form({...form,transaction_type:e.target.value})}><option value="expense">Expense</option><option value="income">Income</option><option value="refund">Refund</option></select></label><label>Description<input required value={form.description} onChange={e=>Form({...form,description:e.target.value})}/></label><label>Amount<input type="number" min="0.01" step="0.01" required value={form.amount} onChange={e=>Form({...form,amount:e.target.value})}/></label><label>Category<select value={form.category} onChange={e=>Form({...form,category:e.target.value})}>{cats.map(c=><option key={c.id}>{c.name}</option>)}</select></label><label>Date<input type="date" value={form.transaction_date} onChange={e=>Form({...form,transaction_date:e.target.value})}/></label></>}
+ {active==="Envelopes"&&<><label>Name<input required value={form.name} onChange={e=>Form({...form,name:e.target.value})}/></label><label>Planned amount<input type="number" min="0" step="0.01" value={form.target} onChange={e=>Form({...form,target:e.target.value})}/></label></>}
+ {active==="Calendar"&&<><label>Title<input required value={form.title} onChange={e=>Form({...form,title:e.target.value})}/></label><label>Type<select value={form.event_type} onChange={e=>Form({...form,event_type:e.target.value})}>{["bill","payday","subscription","savings","debt","reminder","note"].map(x=><option key={x}>{x}</option>)}</select></label><label>Date<input type="date" value={form.event_date} onChange={e=>Form({...form,event_date:e.target.value})}/></label><label>Amount (optional)<input type="number" min="0" step="0.01" value={form.amount} onChange={e=>Form({...form,amount:e.target.value})}/></label></>}
+ {(active==="Savings"||active==="Goals")&&<><label>Name<input required value={form.name} onChange={e=>Form({...form,name:e.target.value})}/></label><label>Target amount<input type="number" min="0.01" step="0.01" required value={form.target} onChange={e=>Form({...form,target:e.target.value})}/></label><label>Current amount<input type="number" min="0" step="0.01" value={form.current} onChange={e=>Form({...form,current:e.target.value})}/></label><label>Target date<input type="date" value={form.target_date||""} onChange={e=>Form({...form,target_date:e.target.value})}/></label></>}
+ {active==="Debt"&&<><label>Name<input required value={form.name} onChange={e=>Form({...form,name:e.target.value})}/></label><label>Balance<input type="number" min="0" step="0.01" required value={form.balance} onChange={e=>Form({...form,balance:e.target.value})}/></label><label>APR (%)<input type="number" min="0" step="0.01" value={form.apr} onChange={e=>Form({...form,apr:e.target.value})}/></label><label>Minimum payment<input type="number" min="0" step="0.01" value={form.minimum} onChange={e=>Form({...form,minimum:e.target.value})}/></label><label>Due day<input type="number" min="1" max="31" value={form.due_day} onChange={e=>Form({...form,due_day:e.target.value})}/></label></>}
+ <button className="primary-button submit-button" disabled={busy}><Check size={17}/>{busy?"Saving…":"Save"}</button></form></div>}
+ </div>
 }
-
-function App() {
-  const [active, setActive] = useState("Home");
-  const [transactions, setTransactions] = useState(initialTransactions);
-  const [showAdd, setShowAdd] = useState(false);
-  const [mobileMenu, setMobileMenu] = useState(false);
-  const [title, setTitle] = useState("");
-  const [amount, setAmount] = useState("");
-  const [kind, setKind] = useState<"expense" | "income">("expense");
-  const [category, setCategory] = useState("Groceries");
-
-  const totals = useMemo(() => {
-    const income = transactions.filter(t => t.kind === "income").reduce((s, t) => s + t.amount, 0);
-    const expenses = transactions.filter(t => t.kind === "expense").reduce((s, t) => s + t.amount, 0);
-    return { income, expenses, remaining: 3240 + income - expenses };
-  }, [transactions]);
-
-  function addTransaction(e: React.FormEvent) {
-    e.preventDefault();
-    const parsed = Number(amount);
-    if (!title.trim() || !Number.isFinite(parsed) || parsed <= 0) return;
-    setTransactions(current => [{
-      id: Date.now(), title: title.trim(), category, date: "Just now",
-      amount: parsed, kind, icon: kind === "income" ? "heart" : "basket"
-    }, ...current]);
-    setTitle("");
-    setAmount("");
-    setShowAdd(false);
-  }
-
-  const pageTitle = active === "Home" ? "Your money, at a glance." : active;
-  const pageSubtitle = active === "Home"
-    ? "A little clarity goes a long way. Here's where things stand."
-    : "Your money workspace is taking shape. This section is part of the build.";
-
-  return (
-    <div className="app-shell">
-      <aside className={`sidebar ${mobileMenu ? "sidebar-open" : ""}`}>
-        <div className="brand">
-          <div className="brand-mark">ir</div>
-          <div><div className="brand-name">ITSREALUSA</div><div className="brand-caption">THE BUDGET PLANNER</div></div>
-          <button className="mobile-close icon-button" onClick={() => setMobileMenu(false)} aria-label="Close menu"><X size={18}/></button>
-        </div>
-        <div className="workspace-label">YOUR WORKSPACE</div>
-        <div className="nav-groups">
-          {navItems.map(group => <div className="nav-group" key={group.label}>
-            <div className="nav-label">{group.label}</div>
-            {group.items.map(item => {
-              const Icon = item.icon;
-              return <button key={item.name} className={`nav-link ${active === item.name ? "active" : ""}`} onClick={() => { setActive(item.name); setMobileMenu(false); }}>
-                <Icon size={18} strokeWidth={1.8}/><span>{item.name}</span>
-              </button>;
-            })}
-          </div>)}
-        </div>
-        <div className="sidebar-bottom">
-          <button className={`nav-link ${active === "Settings" ? "active" : ""}`} onClick={() => setActive("Settings")}><Settings size={18}/><span>Settings</span></button>
-          <div className="profile">
-            <div className="avatar">T</div><div className="profile-copy"><strong>My planner</strong><span>Personal workspace</span></div>
-            <MoreHorizontal size={18} className="muted-icon"/>
-          </div>
-        </div>
-      </aside>
-
-      <main className="main-area">
-        <header className="topbar">
-          <button className="mobile-menu icon-button" onClick={() => setMobileMenu(true)} aria-label="Open menu"><Menu size={20}/></button>
-          <div className="breadcrumb">My workspace <span>/</span> <strong>{active}</strong></div>
-          <div className="top-actions">
-            <button className="icon-button search-button" aria-label="Search"><Search size={18}/></button>
-            <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18}/><i/></button>
-            <div className="top-avatar">T</div>
-          </div>
-        </header>
-
-        <div className="content">
-          <section className="welcome-row">
-            <div>
-              <div className="eyebrow"><Sparkles size={13}/> YOUR FINANCIAL SPACE</div>
-              <h1>{pageTitle}</h1>
-              <p>{pageSubtitle}</p>
-            </div>
-            <div className="welcome-actions">
-              <button className="period-button">December 2026 <ChevronDown size={15}/></button>
-              <button className="primary-button" onClick={() => setShowAdd(true)}><Plus size={17}/> Add transaction</button>
-            </div>
-          </section>
-
-          {active === "Home" || active === "Today" ? <>
-            <section className="summary-grid">
-              <article className="summary-card balance-card">
-                <div className="card-top"><span>AVAILABLE TO SPEND</span><span className="card-icon rose"><Wallet size={17}/></span></div>
-                <div className="big-number">{money(totals.remaining)}</div>
-                <div className="card-foot"><span className="positive-dot"/> Looking steady. Keep it up.</div>
-                <div className="balance-decoration">♡</div>
-              </article>
-              <article className="summary-card">
-                <div className="card-top"><span>INCOME THIS MONTH</span><span className="card-icon sage"><ArrowDownRight size={17}/></span></div>
-                <div className="big-number">{money(totals.income)}</div>
-                <div className="card-foot">Across {transactions.filter(t => t.kind === "income").length} income entries</div>
-              </article>
-              <article className="summary-card">
-                <div className="card-top"><span>SPENT THIS MONTH</span><span className="card-icon peach"><ArrowUpRight size={17}/></span></div>
-                <div className="big-number">{money(totals.expenses)}</div>
-                <div className="card-foot">Your recorded spending</div>
-              </article>
-            </section>
-
-            <section className="middle-grid">
-              <article className="panel budget-panel">
-                <div className="panel-heading"><div><h2>Monthly spending</h2><p>A gentle check-in on your plan</p></div><button className="more-button"><MoreHorizontal size={19}/></button></div>
-                <div className="spending-total"><strong>{money(totals.expenses)}</strong><span>of $2,400 planned</span></div>
-                <div className="progress-track"><div className="progress-fill" style={{ width: `${Math.min(totals.expenses / 2400 * 100, 100)}%` }}/></div>
-                <div className="progress-meta"><span>{Math.round(totals.expenses / 2400 * 100)}% used</span><span>{money(Math.max(2400 - totals.expenses, 0))} left in plan</span></div>
-                <div className="category-list">
-                  <div className="category-row"><span className="category-dot dot-rose"/><span>Groceries</span><strong>$420 <small>/ $600</small></strong></div>
-                  <div className="category-row"><span className="category-dot dot-sage"/><span>Housing</span><strong>$950 <small>/ $950</small></strong></div>
-                  <div className="category-row"><span className="category-dot dot-peach"/><span>Everyday</span><strong>$186 <small>/ $350</small></strong></div>
-                </div>
-              </article>
-
-              <article className="panel bills-panel">
-                <div className="panel-heading"><div><h2>Coming up</h2><p>Small things to keep on your radar</p></div><button className="text-button" onClick={() => setActive("Calendar")}>View calendar</button></div>
-                <div className="bill-item"><div className="bill-date"><strong>12</strong><span>DEC</span></div><div className="bill-copy"><strong>Internet bill</strong><span>Home & utilities</span></div><strong className="bill-amount">$59.99</strong></div>
-                <div className="bill-item"><div className="bill-date"><strong>15</strong><span>DEC</span></div><div className="bill-copy"><strong>Phone plan</strong><span>Monthly subscription</span></div><strong className="bill-amount">$45.00</strong></div>
-                <div className="bill-item"><div className="bill-date"><strong>18</strong><span>DEC</span></div><div className="bill-copy"><strong>Payday ♡</strong><span>Main job</span></div><strong className="bill-amount income-amount">+$1,850</strong></div>
-              </article>
-            </section>
-
-            <section className="bottom-grid">
-              <article className="panel transactions-panel">
-                <div className="panel-heading"><div><h2>Recent transactions</h2><p>Your latest money moves</p></div><button className="text-button" onClick={() => setActive("Transactions")}>See all</button></div>
-                <div className="transaction-list">
-                  {transactions.slice(0, 5).map(t => {
-                    const Icon = t.icon === "home" ? House : t.icon === "basket" ? ShoppingBasket : t.icon === "car" ? Car : t.icon === "coffee" ? Coffee : Heart;
-                    return <div className="transaction-row" key={t.id}>
-                      <div className={`transaction-icon ${t.kind}`}><Icon size={17}/></div>
-                      <div className="transaction-copy"><strong>{t.title}</strong><span>{t.category} · {t.date}</span></div>
-                      <strong className={`transaction-amount ${t.kind}`}>{t.kind === "income" ? "+" : "−"}{money(t.amount)}</strong>
-                    </div>;
-                  })}
-                </div>
-              </article>
-              <article className="panel savings-panel">
-                <div className="panel-heading"><div><h2>Savings little by little</h2><p>Every bit counts</p></div><PiggyBank size={20} className="panel-accent"/></div>
-                <div className="savings-main"><div className="savings-illustration"><PiggyBank size={32}/></div><div><strong>$1,240.00</strong><span>of $2,000 emergency fund</span></div></div>
-                <div className="progress-track savings-track"><div className="progress-fill savings-fill" style={{width:"62%"}}/></div>
-                <div className="progress-meta"><span>62% there</span><span>$760 to go</span></div>
-                <button className="outline-button" onClick={() => setActive("Savings")}>View savings goals <ArrowUpRight size={15}/></button>
-              </article>
-            </section>
-          </> : <section className="panel placeholder-panel">
-            <div className="placeholder-icon"><Sparkles size={25}/></div>
-            <h2>{active} is on our build list.</h2>
-            <p>We're building each part carefully so your planner feels simple, useful, and reliable.</p>
-            <button className="primary-button" onClick={() => setActive("Home")}>Back to overview</button>
-          </section>}
-          <footer className="footer"><span>Made with care by ITSREALUSA</span><span>A calmer way to plan your money ♡</span></footer>
-        </div>
-      </main>
-
-      {showAdd && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setShowAdd(false); }}>
-        <form className="transaction-modal" onSubmit={addTransaction}>
-          <div className="modal-heading"><div><span className="eyebrow">QUICK ENTRY</span><h2>Add a transaction</h2></div><button type="button" className="icon-button" onClick={() => setShowAdd(false)} aria-label="Close"><X size={19}/></button></div>
-          <div className="type-switch"><button type="button" className={kind === "expense" ? "selected" : ""} onClick={() => setKind("expense")}>Expense</button><button type="button" className={kind === "income" ? "selected" : ""} onClick={() => setKind("income")}>Income</button></div>
-          <label>Description<input value={title} onChange={e => setTitle(e.target.value)} placeholder="What was it for?" autoFocus required/></label>
-          <label>Amount<input type="number" min="0.01" step="0.01" value={amount} onChange={e => setAmount(e.target.value)} placeholder="0.00" required/></label>
-          <label>Category<select value={category} onChange={e => setCategory(e.target.value)}><option>Groceries</option><option>Housing</option><option>Transportation</option><option>Dining out</option><option>Utilities</option><option>Personal</option><option>Other</option></select></label>
-          <button className="primary-button submit-button" type="submit"><Check size={17}/> Save transaction</button>
-        </form>
-      </div>}
-    </div>
-  );
-}
-
-export default App;
