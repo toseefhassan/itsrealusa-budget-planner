@@ -12,6 +12,7 @@ export default function AuthGate() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const authClient = supabase;
 
   useEffect(() => {
     if (!supabase) { setLoading(false); return; }
@@ -53,7 +54,7 @@ export default function AuthGate() {
 
   if (loading) return <div className="auth-loading">Opening your planner…</div>;
   if (!supabaseConfigured || !supabase) return <div className="auth-screen"><section className="auth-card"><div className="brand-mark auth-mark">ir</div><p className="eyebrow">SETUP REQUIRED</p><h1>Connect your planner</h1><p>Add the Supabase environment variables to your Vercel project before enabling customer sign-in.</p><code>VITE_SUPABASE_URL</code><code>VITE_SUPABASE_ANON_KEY</code></section></div>;
-  if (session) return <><div className="signed-in-bar"><span>Signed in as {session.user.email}</span><button onClick={() => void supabase.auth.signOut()}>Sign out</button></div><App /></>;
+  if (session) return <><div className="signed-in-bar"><span>Signed in as {session.user.email}</span><button onClick={() => void authClient?.auth.signOut()}>Sign out</button></div><App /></>;
 
   return <div className="auth-screen"><section className="auth-card">
     <div className="brand-mark auth-mark">ir</div>
