@@ -29,9 +29,9 @@ export default function App(){
    }
    Pending(await pendingCount(uid));
   }catch(e:any){Err(e.message||"Could not load your planner.");}finally{L(false);}
- },[user]);;
+ },[user]);
  useEffect(()=>{void load()},[load]);
- useEffect(()=>{const on=()=>Online(true),off=()=>Online(false);window.addEventListener("online",on);window.addEventListener("offline",off);return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",off);}},[]);
+ useEffect(()=>{const on=()=>{Online(true);if(user)void syncPending(user).then(()=>load()).catch((x:any)=>Err(x.message));},off=()=>Online(false);window.addEventListener("online",on);window.addEventListener("offline",off);return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",off);};},[user,load]);
  const current=useMemo(()=>tx.filter(t=>t.transaction_date>=(budget?.period_start||month())&&t.transaction_date<=(budget?.period_end||today())),[tx,budget]);
  const income=current.filter(t=>t.transaction_type==="income").reduce((s,t)=>s+t.amount_minor,0),expense=current.filter(t=>t.transaction_type==="expense").reduce((s,t)=>s+t.amount_minor,0),refund=current.filter(t=>t.transaction_type==="refund").reduce((s,t)=>s+t.amount_minor,0),spent=expense-refund,available=Number(budget?.starting_balance_minor||0)+income-spent;
  const filtered=tx.filter(t=>(t.description||"").toLowerCase().includes(search.toLowerCase()));
