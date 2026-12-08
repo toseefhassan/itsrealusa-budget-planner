@@ -2,6 +2,7 @@ import {useCallback,useEffect,useMemo,useState} from "react";
 import type {FormEvent} from "react";
 import {LayoutDashboard,Sun,Wallet,ReceiptText,Mail,CalendarDays,PiggyBank,Target,CreditCard,ChartNoAxesCombined,Settings,Plus,Search,Trash2,Download,RefreshCw,X,Check,Sparkles,Menu,ArrowUpRight,ArrowDownRight} from "lucide-react";
 import {supabase} from "./lib/supabase";
+import {mutateOfflineAware,readSnapshot,saveSnapshot,syncPending,pendingCount} from "./lib/offlineStore";
 type R=Record<string,any>;
 const pages=["Home","Today","Monthly Budget","Transactions","Envelopes","Calendar","Savings","Goals","Debt","Yearly Review","Settings"];
 const nav=[["Overview","Home","Today"],["YOUR MONEY","Monthly Budget","Transactions","Envelopes","Calendar"],["YOUR PLANS","Savings","Goals","Debt","Yearly Review"]];
@@ -9,34 +10,26 @@ const icons:any={Home:LayoutDashboard,Today:Sun,"Monthly Budget":Wallet,Transact
 const tables:any={Transactions:"transactions",Envelopes:"envelopes",Calendar:"calendar_events",Savings:"savings_funds",Goals:"goals",Debt:"debts"};
 const today=()=>new Date().toISOString().slice(0,10), month=()=>today().slice(0,7)+"-01", cents=(v:any)=>Math.round(Number(v)*100), dollars=(v:any,c="USD")=>new Intl.NumberFormat(undefined,{style:"currency",currency:c}).format(Number(v||0)/100), date=(v:string)=>v?new Date(v+"T12:00:00").toLocaleDateString():"";
 export default function App(){
- const [active,A]=useState("Home"),[mobile,M]=useState(false),[online,Online]=useState(navigator.onLine),[user,U]=useState(""),[profile,P]=useState<R|null>(null),[budget,B]=useState<R|null>(null),[tx,T]=useState<R[]>([]),[cats,C]=useState<R[]>([]),[env,E]=useState<R[]>([]),[events,V]=useState<R[]>([]),[funds,F]=useState<R[]>([]),[goals,G]=useState<R[]>([]),[debts,D]=useState<R[]>([]),[loading,L]=useState(true),[error,Err]=useState(""),[message,Msg]=useState(""),[modal,Modal]=useState(false),[form,Form]=useState<R>({}),[editing,Editing]=useState<string|null>(null),[special,Special]=useState(""),[search,S]=useState(""),[busy,Busy]=useState(false),[note,N]=useState("");
+ const [active,A]=useState("Home"),[mobile,M]=useState(false),[online,Online]=useState(navigator.onLine),[pending,Pending]=useState(0),[user,U]=useState(""),[profile,P]=useState<R|null>(null),[budget,B]=useState<R|null>(null),[tx,T]=useState<R[]>([]),[cats,C]=useState<R[]>([]),[env,E]=useState<R[]>([]),[events,V]=useState<R[]>([]),[funds,F]=useState<R[]>([]),[goals,G]=useState<R[]>([]),[debts,D]=useState<R[]>([]),[loading,L]=useState(true),[error,Err]=useState(""),[message,Msg]=useState(""),[modal,Modal]=useState(false),[form,Form]=useState<R>({}),[editing,Editing]=useState<string|null>(null),[special,Special]=useState(""),[search,S]=useState(""),[busy,Busy]=useState(false),[note,N]=useState("");
  const currency=profile?.currency_code||"USD";
  const load=useCallback(async()=>{
   if(!supabase)return;L(true);Err("");
   try{
-   const {data:{user:u},error:ue}=await supabase.auth.getUser();if(ue)throw ue;if(!u)throw Error("Please sign in again.");U(u.id);
-   const qs=await Promise.all([
-    supabase.from("profiles").select("*").eq("id",u.id).maybeSingle(),
-    supabase.from("budgets").select("*").eq("user_id",u.id).order("created_at",{ascending:false}).limit(1).maybeSingle(),
-    supabase.from("transactions").select("*").eq("user_id",u.id).order("transaction_date",{ascending:false}).limit(500),
-    supabase.from("budget_categories").select("*").eq("user_id",u.id).order("sort_order"),
-    supabase.from("envelopes").select("*").eq("user_id",u.id).is("archived_at",null),
-    supabase.from("calendar_events").select("*").eq("user_id",u.id).order("event_date"),
-    supabase.from("savings_funds").select("*").eq("user_id",u.id).eq("is_archived",false),
-    supabase.from("goals").select("*").eq("user_id",u.id),
-    supabase.from("debts").select("*").eq("user_id",u.id),
-    supabase.from("monthly_notes").select("*").eq("user_id",u.id).eq("month_start",month()).maybeSingle()
-   ]);
-   const bad=qs.find(q=>q.error);if(bad?.error)throw bad.error;
-   P(qs[0].data);B(qs[1].data);T(qs[2].data||[]);C(qs[3].data||[]);E(qs[4].data||[]);V(qs[5].data||[]);F(qs[6].data||[]);G(qs[7].data||[]);D(qs[8].data||[]);N(qs[9].data?.note||"");
-   if(!qs[1].data){
-    const start=month(),end=new Date(new Date(start+"T12:00:00").getFullYear(),new Date(start+"T12:00:00").getMonth()+1,0).toISOString().slice(0,10);
-    const {data:b,error:be}=await supabase.from("budgets").insert({user_id:u.id,name:"My budget",period_start:start,period_end:end,currency_code:qs[0].data?.currency_code||"USD",starting_balance_minor:0}).select().single();if(be)throw be;B(b);
-    const names=["Housing","Groceries","Transportation","Utilities","Dining out","Personal","Health","Subscriptions","Other"];
-    const {data:cc,error:ce}=await supabase.from("budget_categories").insert(names.map((name,i)=>({user_id:u.id,budget_id:b.id,name,category_type:"expense",sort_order:i}))).select();if(ce)throw ce;C(cc||[]);
+   let uid=user;
+   if(navigator.onLine){
+    const {data:{user:u},error:ue}=await supabase.auth.getUser();if(ue)throw ue;if(!u)throw Error("Please sign in again.");uid=u.id;U(uid);
+    const qs=await Promise.all([supabase.from("profiles").select("*").eq("id",uid).maybeSingle(),supabase.from("budgets").select("*").eq("user_id",uid).order("created_at",{ascending:false}).limit(1).maybeSingle(),supabase.from("transactions").select("*").eq("user_id",uid).order("transaction_date",{ascending:false}).limit(500),supabase.from("budget_categories").select("*").eq("user_id",uid).order("sort_order"),supabase.from("envelopes").select("*").eq("user_id",uid).is("archived_at",null),supabase.from("calendar_events").select("*").eq("user_id",uid).order("event_date"),supabase.from("savings_funds").select("*").eq("user_id",uid).eq("is_archived",false),supabase.from("goals").select("*").eq("user_id",uid),supabase.from("debts").select("*").eq("user_id",uid),supabase.from("monthly_notes").select("*").eq("user_id",uid).eq("month_start",month()).maybeSingle()]);
+    const bad=qs.find(q=>q.error);if(bad?.error)throw bad.error;
+    const snap={profiles:qs[0].data?[qs[0].data]:[],budgets:qs[1].data?[qs[1].data]:[],transactions:qs[2].data||[],budget_categories:qs[3].data||[],envelopes:qs[4].data||[],calendar_events:qs[5].data||[],savings_funds:qs[6].data||[],goals:qs[7].data||[],debts:qs[8].data||[],monthly_notes:qs[9].data?[qs[9].data]:[]};
+    await saveSnapshot(uid,snap);P(qs[0].data);B(qs[1].data);T(snap.transactions);C(snap.budget_categories);E(snap.envelopes);V(snap.calendar_events);F(snap.savings_funds);G(snap.goals);D(snap.debts);N(qs[9].data?.note||"");
+    if(!qs[1].data){const st=month(),en=new Date(new Date(st+"T12:00:00").getFullYear(),new Date(st+"T12:00:00").getMonth()+1,0).toISOString().slice(0,10);const {data:b,error:be}=await supabase.from("budgets").insert({user_id:uid,name:"My budget",period_start:st,period_end:en,currency_code:qs[0].data?.currency_code||"USD",starting_balance_minor:0}).select().single();if(be)throw be;B(b);const names=["Housing","Groceries","Transportation","Utilities","Dining out","Personal","Health","Subscriptions","Other"];const {data:cc,error:ce}=await supabase.from("budget_categories").insert(names.map((name,i)=>({user_id:uid,budget_id:b.id,name,category_type:"expense",sort_order:i}))).select();if(ce)throw ce;C(cc||[]);await saveSnapshot(uid,{budgets:[b],budget_categories:cc||[]});}
+   }else{
+    const session=await supabase.auth.getSession();uid=uid||session.data.session?.user.id||"";if(!uid)throw Error("Sign in once while online before using offline mode.");U(uid);
+    const s=await readSnapshot(uid,["profiles","budgets","transactions","budget_categories","envelopes","calendar_events","savings_funds","goals","debts","monthly_notes"]);P(s.profiles[0]||null);B(s.budgets[0]||null);T(s.transactions);C(s.budget_categories);E(s.envelopes);V(s.calendar_events);F(s.savings_funds);G(s.goals);D(s.debts);N(s.monthly_notes.find(x=>x.month_start===month())?.note||"");Msg("Offline mode: showing the last data saved on this device.");
    }
+   Pending(await pendingCount(uid));
   }catch(e:any){Err(e.message||"Could not load your planner.");}finally{L(false);}
- },[]);
+ },[user]);;
  useEffect(()=>{void load()},[load]);
  useEffect(()=>{const on=()=>Online(true),off=()=>Online(false);window.addEventListener("online",on);window.addEventListener("offline",off);return()=>{window.removeEventListener("online",on);window.removeEventListener("offline",off);}},[]);
  const current=useMemo(()=>tx.filter(t=>t.transaction_date>=(budget?.period_start||month())&&t.transaction_date<=(budget?.period_end||today())),[tx,budget]);
