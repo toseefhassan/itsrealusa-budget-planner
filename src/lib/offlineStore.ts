@@ -13,7 +13,7 @@ export async function saveSnapshot(userId:string, tables:Record<string,Row[]>){c
 export async function readSnapshot(userId:string,tables:string[]){const d=await db(),tx=d.transaction(STORE,"readonly"),s=tx.objectStore(STORE),out:Record<string,Row[]>={};for(const table of tables){const v=await request<any>(s.get(userId+":"+table));out[table]=v?.rows||[];}return out;}
 function matches(row:Row,filters:Filter){return Object.entries(filters).every(([k,v])=>String(row[k])===v);}
 export async function mutateOfflineAware(userId:string,table:string,operation:Operation,payload:Row|null=null,filters:Filter={}){const d=await db();let queued=false;if(navigator.onLine&&supabase){let q:any;if(operation==="insert")q=await supabase.from(table).insert(payload);if(operation==="update")q=await supabase.from(table).update(payload).match(filters);if(operation==="delete")q=await supabase.from(table).delete().match(filters);if(q?.error){if(!navigator.onLine||/fetch|network|offline/i.test(q.error.message))queued=true;else throw q.error;}}else queued=true;
- const tx=d.transaction([STORE,QUEUE],"readwrite"),store=tx.objectStore(STORE),key=userId+":"+table;const existing=await request<any>(store.get(key));let rows:Row[]=existing?.rows||[];
+ const key=userId+":"+table,readTx=d.transaction(STORE,"readonly"),existing=await request<any>(readTx.objectStore(STORE).get(key));const tx=d.transaction([STORE,QUEUE],"readwrite"),store=tx.objectStore(STORE);let rows:Row[]=existing?.rows||[];
  if(operation==="insert"&&payload)rows=[payload,...rows];
  if(operation==="update"&&payload)rows=rows.map(row=>matches(row,filters)?{...row,...payload}:row);
  if(operation==="delete")rows=rows.filter(row=>!matches(row,filters));
