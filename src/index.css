@@ -260,3 +260,78 @@ h1{font-size:38px;letter-spacing:-.7px;margin:0 0 8px;color:#3e3034}
 [data-theme="dark"] .balance-card{background:#3a2b32}
 
 .envelope-progress{margin-top:9px;max-width:320px}.envelope-progress-track{height:7px;border-radius:9px;background:#f1e8eb;overflow:hidden}.envelope-progress-fill{height:100%;border-radius:9px;background:#8da88b;transition:width .2s ease}.envelope-progress-fill.over{background:#cf7777}.envelope-progress small{display:block;margin-top:5px;font-size:10px;color:#918087}.envelope-progress:has(.over) small{color:#bd6262}[data-theme="dark"] .envelope-progress-track{background:#40363d}
+
+
+/* Visual setup guide and theme controls */
+.setup-guide{margin:0 0 22px;padding:28px;background:var(--surface,#fff);border:1px solid var(--line,#eadfe2);border-radius:20px;box-shadow:0 2px 10px #49303908}
+.setup-guide-heading h2,.settings-section-heading h2{font-family:'Playfair Display',serif;font-weight:500;font-size:25px;color:var(--text,#3f3034);margin:7px 0}
+.setup-guide-heading>p,.settings-section-heading p{font-size:13px;color:var(--muted,#8f7e83);margin:0;line-height:1.65}
+.setup-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.setup-guide-grid article{padding:18px;border:1px solid var(--line,#eadfe2);border-radius:14px;background:var(--surface-soft,#fcf7f8)}
+.setup-guide-grid h3{font-size:15px;color:var(--text,#3f3034);margin:5px 0 8px}
+.setup-guide-grid article p{font-size:12px;line-height:1.7;color:var(--muted,#8f7e83);margin:0}
+.setup-guide-number{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--planner-accent,#c87991)}
+.setup-guide-sections{margin-top:30px}
+.setup-guide-grid-sections{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px}
+.setup-guide-note{margin:18px 0 0;padding:13px 15px;border-radius:11px;background:var(--surface-soft,#fcf7f8);color:var(--muted,#8f7e83);font-size:11px;line-height:1.7}
+.settings-layout{display:grid;gap:16px}
+.settings-layout .settings-panel{margin:0}
+.settings-section-heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.settings-section-heading h2{margin-bottom:4px}
+.settings-panel label{max-width:560px}
+.settings-panel input,.settings-panel select{width:100%;height:44px;border:1px solid var(--line,#eadfe2);border-radius:10px;padding:0 13px;background:var(--surface,#fff);color:var(--text,#514843);font:inherit;font-size:13px}
+.colorway-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.colorway-option{position:relative;min-height:112px;padding:14px 10px;border:1px solid var(--line,#eadfe2);border-radius:14px;background:var(--surface-soft,#fcf7f8);color:var(--text,#3f3034);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transition:border-color .18s,transform .18s,box-shadow .18s}
+.colorway-option:hover{transform:translateY(-2px);border-color:var(--planner-accent,#c87991)}
+.colorway-option.selected{border:2px solid var(--planner-accent,#c87991);box-shadow:0 0 0 3px color-mix(in srgb,var(--planner-accent,#c87991) 15%,transparent)}
+.colorway-swatch{width:35px;height:35px;border-radius:50%;box-shadow:inset 0 0 0 1px #00000012}
+.colorway-option strong{font-size:12px}
+.colorway-check{position:absolute;right:9px;top:7px;color:var(--planner-accent,#c87991);font-weight:800;font-size:13px}
+.appearance-toggle{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.appearance-toggle button{min-height:105px;border:1px solid var(--line,#eadfe2);border-radius:14px;background:var(--surface-soft,#fcf7f8);color:var(--text,#3f3034);display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;gap:5px 10px;padding:17px;text-align:left}
+.appearance-toggle button svg{grid-row:1/3;color:var(--planner-accent,#c87991)}
+.appearance-toggle button strong{font-size:14px}
+.appearance-toggle button span{font-size:11px;color:var(--muted,#8f7e83)}
+.appearance-toggle button.selected{border:2px solid var(--planner-accent,#c87991);background:var(--surface-accent,#fae9ed)}
+.settings-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.settings-tools .outline-button{width:100%;margin:0;min-height:42px}
+.primary-button{background:var(--planner-accent,#c87991)}
+.primary-button:hover{filter:brightness(.92);background:var(--planner-accent,#c87991)}
+.nav-link.active{background:color-mix(in srgb,var(--planner-accent,#c87991) 15%,var(--surface,#fff));color:var(--planner-accent,#c87991);border-left-color:var(--planner-accent,#c87991)}
+.progress-fill,.envelope-progress-fill{background:var(--planner-accent,#c87991)}
+@media(max-width:950px){.setup-guide-grid-sections{grid-template-columns:repeat(2,minmax(0,1fr))}.colorway-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.setup-guide{padding:19px}.setup-guide-grid,.setup-guide-grid-sections{grid-template-columns:1fr}.colorway-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.appearance-toggle,.settings-tools{grid-template-columns:1fr}.settings-section-heading h2{font-size:22px}}
+/* Consistent dark palette: all surfaces, controls, borders and secondary text */
+:root{--surface:#fff;--surface-soft:#fcf7f8;--surface-accent:#fae9ed;--page:#fbf6f7;--text:#3f3034;--muted:#8f7e83;--line:#eadfe2;--field:#fff}
+html[data-theme="dark"]{color-scheme:dark;--surface:#211f25;--surface-soft:#29262e;--surface-accent:#382b35;--page:#17161b;--text:#f1eaf0;--muted:#b4a9b5;--line:#403943;--field:#29262e}
+html[data-theme="dark"],html[data-theme="dark"] body{background:var(--page);color:var(--text)}
+html[data-theme="dark"] .app-shell,html[data-theme="dark"] .main-area{background:var(--page);color:var(--text)}
+html[data-theme="dark"] .sidebar,html[data-theme="dark"] .topbar,html[data-theme="dark"] .panel,html[data-theme="dark"] .summary-card,html[data-theme="dark"] .transaction-modal,html[data-theme="dark"] .auth-card{background:var(--surface);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .balance-card{background:linear-gradient(115deg,#382b35,#29252d);border-color:#51404b}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] .panel-heading h2,html[data-theme="dark"] .transaction-modal h2,html[data-theme="dark"] .brand-name,html[data-theme="dark"] .big-number,html[data-theme="dark"] .budget-metrics strong,html[data-theme="dark"] .data-main strong,html[data-theme="dark"] .category-row strong,html[data-theme="dark"] .empty-state strong,html[data-theme="dark"] .card-top,html[data-theme="dark"] .breadcrumb strong{color:var(--text)}
+html[data-theme="dark"] p,html[data-theme="dark"] .welcome-row p,html[data-theme="dark"] .panel-heading p,html[data-theme="dark"] .muted-empty,html[data-theme="dark"] .card-foot,html[data-theme="dark"] .data-main span,html[data-theme="dark"] .profile-copy span,html[data-theme="dark"] .brand-caption,html[data-theme="dark"] .breadcrumb,html[data-theme="dark"] .footer,html[data-theme="dark"] .setup-guide-grid article p{color:var(--muted)}
+html[data-theme="dark"] .nav-link{color:#c0b5c1}
+html[data-theme="dark"] .nav-link:hover,html[data-theme="dark"] .icon-button:hover{background:#342d37;color:var(--text)}
+html[data-theme="dark"] .nav-link.active{background:color-mix(in srgb,var(--planner-accent,#c87991) 22%,#29262e);color:var(--planner-accent,#d99aaf)}
+html[data-theme="dark"] .summary-card,html[data-theme="dark"] .setup-guide-grid article,html[data-theme="dark"] .setup-guide-note,html[data-theme="dark"] .budget-metrics>div,html[data-theme="dark"] .month-tabs button,html[data-theme="dark"] .budget-view-switch,html[data-theme="dark"] .colorway-option,html[data-theme="dark"] .appearance-toggle button{background:var(--surface-soft);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .setup-guide,html[data-theme="dark"] .settings-panel{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .transaction-modal input,html[data-theme="dark"] .transaction-modal select,html[data-theme="dark"] .settings-panel input,html[data-theme="dark"] .settings-panel select,html[data-theme="dark"] .note-panel textarea{background:var(--field);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#958a99}
+html[data-theme="dark"] .outline-button,html[data-theme="dark"] .period-button{background:var(--surface-soft);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .data-row,html[data-theme="dark"] .transaction-row,html[data-theme="dark"] .category-row,html[data-theme="dark"] .budget-category,html[data-theme="dark"] .profile{border-color:var(--line)}
+html[data-theme="dark"] .progress-track,html[data-theme="dark"] .envelope-progress-track{background:#45404a}
+html[data-theme="dark"] .bill-date,html[data-theme="dark"] .transaction-icon,html[data-theme="dark"] .placeholder-icon,html[data-theme="dark"] .savings-illustration{background:#382e39;color:#d7a1b2}
+html[data-theme="dark"] .type-switch,html[data-theme="dark"] .auth-message{background:#342d37;color:#d8cbd7}
+html[data-theme="dark"] .type-switch button.selected{background:#49404c;color:#fff}
+html[data-theme="dark"] .modal-backdrop{background:#09080dcc}
+html[data-theme="dark"] .budget-metrics>div{background:var(--surface-soft)}
+html[data-theme="dark"] .connection-status.is-online{background:#26372e;color:#a7d1ad}
+html[data-theme="dark"] .connection-status.is-offline{background:#443526;color:#e8bd83}
+html[data-theme="dark"] .success-message{background:#26372e;color:#a7d1ad}
+html[data-theme="dark"] .signed-in-bar{background:#29262e;color:var(--muted)}
+html[data-theme="dark"] .auth-screen,html[data-theme="dark"] .auth-loading{background:var(--page);color:var(--muted)}
+html[data-theme="dark"] .auth-card input{background:var(--field);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .auth-card small{color:var(--muted)}
+html[data-theme="dark"] .yearly-chart,html[data-theme="dark"] .debt-plan-row{border-color:var(--line)}
+html[data-theme="dark"] .debt-plan-panel .panel-heading select{background:var(--field);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .appearance-toggle button.selected{background:var(--surface-accent);border-color:var(--planner-accent)}
