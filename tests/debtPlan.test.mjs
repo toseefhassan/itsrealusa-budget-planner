@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { simulateDebtPlan } from "../src/lib/debtPlan.mjs";
+const debt=(id,balance,minimum,apr)=>({id,name:id,current_balance_minor:balance,minimum_payment_minor:minimum,apr_basis_points:apr});
+test("empty debt list completes immediately",()=>{const r=simulateDebtPlan([],"avalanche",0);assert.equal(r.possible,true);assert.equal(r.months,0);});
+test("zero-interest debt pays off in expected months",()=>{const r=simulateDebtPlan([debt("a",10000,2500,0)],"avalanche",0);assert.equal(r.months,4);assert.equal(r.totalInterest,0);});
+test("avalanche prioritizes highest APR",()=>{const r=simulateDebtPlan([debt("low",10000,1000,500),debt("high",10000,1000,2000)],"avalanche",1000);assert.equal(r.items[0].id,"high");});
+test("snowball prioritizes smallest balance",()=>{const r=simulateDebtPlan([debt("large",20000,1000,500),debt("small",5000,1000,2000)],"snowball",1000);assert.equal(r.items[0].id,"small");});
+test("minimum below interest is reported as non-amortizing",()=>{const r=simulateDebtPlan([debt("a",10000,1,2400)],"avalanche",0);assert.equal(r.possible,false);assert.equal(r.horizonExceeded,true);});
+test("payment caps at remaining balance",()=>{const r=simulateDebtPlan([debt("a",1000,0,0)],"avalanche",5000);assert.equal(r.months,1);assert.equal(r.items[0].balance,0);});
+test("negative and unsafe inputs are rejected",()=>{assert.equal(simulateDebtPlan([debt("a",-1,0,0)],"avalanche",0).invalid,true);assert.equal(simulateDebtPlan([], "avalanche", Number.MAX_SAFE_INTEGER+1).invalid,true);});
+test("interest arithmetic overflow fails safely",()=>{const r=simulateDebtPlan([debt("a",Number.MAX_SAFE_INTEGER,0,10000)],"avalanche",0);assert.equal(r.invalid,true);});
+test("extra payment is rolled forward after a debt is cleared",()=>{const r=simulateDebtPlan([debt("first",1000,1000,0),debt("second",5000,1000,0)],"avalanche",0);assert.equal(r.items.find(x=>x.id==="first").paidOffMonth,1);assert.ok(r.items.find(x=>x.id==="second").paidOffMonth<=4);});
