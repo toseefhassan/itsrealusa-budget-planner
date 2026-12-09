@@ -244,3 +244,17 @@ h1{font-size:38px;letter-spacing:-.7px;margin:0 0 8px;color:#3e3034}
 .setup-balance-controls label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#806f75}
 .setup-balance-controls input{width:150px;height:40px;border:1px solid #e6dadd;border-radius:8px;background:#fff;padding:0 10px;font-size:13px}
 @media(max-width:760px){.setup-balance{align-items:stretch;flex-direction:column}.setup-balance-controls{width:100%}.setup-balance-controls label{flex:1}.setup-balance-controls input{width:100%}}
+
+:root{--planner-accent:#c87991}
+.primary-button,.month-tabs button.selected{background:var(--planner-accent);border-color:var(--planner-accent)}
+.nav-link.active{color:var(--planner-accent)}
+.text-button{color:var(--planner-accent)}
+.progress-fill{background:var(--planner-accent)}
+[data-theme="dark"] body,[data-theme="dark"] .main-area{background:#191719;color:#eee7e9}
+[data-theme="dark"] .sidebar,[data-theme="dark"] .topbar,[data-theme="dark"] .panel,[data-theme="dark"] .summary-card,[data-theme="dark"] .yearly-chart,[data-theme="dark"] .setup-balance{background:#252125;border-color:#40363d;color:#eee7e9}
+[data-theme="dark"] .brand-name,[data-theme="dark"] h1,[data-theme="dark"] .panel-heading h2,[data-theme="dark"] .setup-balance strong,[data-theme="dark"] .big-number,[data-theme="dark"] .transaction-copy strong,[data-theme="dark"] .bill-copy strong{color:#f2e9ec}
+[data-theme="dark"] .nav-link{color:#c2b4ba}
+[data-theme="dark"] .nav-link.active{background:#3a2b32}
+[data-theme="dark"] .setup-balance p,[data-theme="dark"] .welcome-row p,[data-theme="dark"] .panel-heading p,[data-theme="dark"] .card-foot{color:#b9aab0}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea,[data-theme="dark"] .month-tabs button{background:#302a2f;color:#f3eaee;border-color:#51434b}
+[data-theme="dark"] .balance-card{background:#3a2b32}
