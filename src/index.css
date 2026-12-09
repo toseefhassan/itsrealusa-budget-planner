@@ -202,3 +202,12 @@ h1{font-size:38px;letter-spacing:-.7px;margin:0 0 8px;color:#3e3034}
 @media(max-width:1050px){.content{padding:34px 28px}.sidebar{width:230px}.main-area{margin-left:230px}.summary-grid{grid-template-columns:1fr 1fr}.balance-card{grid-column:span 2}}
 @media(max-width:760px){.sidebar{width:270px}.main-area{margin-left:0}.topbar{display:flex;height:58px;background:#fff;padding:0 16px}.content{padding:27px 16px}.welcome-row h1{font-size:31px}.welcome-row p,.panel-heading p{font-size:13px}.summary-card{padding:17px;min-height:125px}.big-number{font-size:27px}.card-top{font-size:11px}.card-foot{font-size:11px}.panel{padding:19px}.panel-heading h2{font-size:20px}.budget-metrics strong{font-size:20px}.nav-link{font-size:15px}}
 @media(max-width:390px){.summary-grid{grid-template-columns:1fr}.balance-card{grid-column:auto}}
+
+.month-tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:20px 0 12px}
+.month-tabs button,.month-tabs select{border:1px solid #eadfe2;background:#fff;border-radius:18px;padding:8px 13px;color:#76676c;font-size:13px}
+.month-tabs button.selected{background:#c87991;color:#fff;border-color:#c87991}
+.month-tabs select{margin-left:auto}
+.budget-view-switch{display:flex;gap:4px;width:max-content;padding:4px;border-radius:20px;background:#f5e9ed;margin:8px 0 18px}
+.budget-view-switch button{border:0;background:transparent;color:#816e75;padding:8px 15px;border-radius:16px;font-size:12px}
+.budget-view-switch button.active{background:#fff;color:#bd7188;box-shadow:0 1px 5px #00000012}
+@media(max-width:760px){.month-tabs{gap:5px}.month-tabs button{padding:7px 10px;font-size:11px}.month-tabs select{margin-left:0}.budget-view-switch{margin-bottom:14px}}
