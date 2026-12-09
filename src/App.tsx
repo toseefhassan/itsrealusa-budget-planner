@@ -58,10 +58,11 @@ export default function App(){
  const upcomingEvents=events.filter(v=>v.event_date>=today()&&!v.is_completed).sort((a,b)=>a.event_date.localeCompare(b.event_date)).slice(0,6);
  const nextPaycheck=paychecks.filter(p=>!p.received_date&&p.expected_date>=today()).sort((a,b)=>a.expected_date.localeCompare(b.expected_date))[0];
  const reserveEnd=nextPaycheck?.expected_date||localDateString(new Date(Date.now()+30*86400000));
- const reservedBills=events.filter(v=>v.event_type==="bill"&&!v.is_completed&&v.event_date>=today()&&v.event_date<=reserveEnd).reduce((n,v)=>n+Number(v.amount_minor||0),0);
+ const isSelectedCurrentMonth=selectedMonth===today().slice(0,7);
+ const reservedBills=isSelectedCurrentMonth?events.filter(v=>v.event_type==="bill"&&!v.is_completed&&v.event_date>=today()&&v.event_date<=reserveEnd).reduce((n,v)=>n+Number(v.amount_minor||0),0):0;
  const safetyBuffer=Number(budget?.safety_buffer_minor||0);
  const plannedCategoryRemaining=cats.filter(c=>c.category_type==="expense").reduce((total,c)=>{const planned=env.filter(e=>e.category_id===c.id).reduce((n,e)=>n+Number(e.target_amount_minor||0),0);const actual=current.filter(t=>t.category_id===c.id&&(t.transaction_type==="expense"||t.transaction_type==="refund")).reduce((n,t)=>n+(t.transaction_type==="refund"?-Number(t.amount_minor||0):Number(t.amount_minor||0)),0);return total+Math.max(0,planned-actual);},0);
- const minimumDebtReserve=debts.reduce((n,d)=>n+Number(d.minimum_payment_minor||0),0);
+ const minimumDebtReserve=isSelectedCurrentMonth?debts.reduce((n,d)=>{const paid=debtPayments.filter(p=>p.debt_id===d.id&&String(p.payment_date||"").slice(0,7)===selectedMonth).reduce((sum,p)=>sum+Number(p.amount_minor||0),0);return n+Math.max(0,Number(d.minimum_payment_minor||0)-paid);},0):0;
  const safeToSpend=available-reservedBills-plannedCategoryRemaining-minimumDebtReserve-safetyBuffer;
  const categorySpend=cats.map(c=>({name:c.name,value:current.filter(t=>t.category_id===c.id&&(t.transaction_type==="expense"||t.transaction_type==="refund")).reduce((n,t)=>n+(t.transaction_type==="refund"?-Number(t.amount_minor||0):Number(t.amount_minor||0)),0)})).filter(c=>c.value>0).sort((a,b)=>b.value-a.value);
  const maxCategorySpend=Math.max(1,...categorySpend.map(c=>c.value));
