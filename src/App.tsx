@@ -27,7 +27,8 @@ function simulateDebtPlan(debts:R[],strategy:string,extraMinor:number){
    if(!Number.isSafeInteger(interest)||!Number.isSafeInteger(item.balance+interest))return {possible:false,months:null,totalInterest:null,items,horizonExceeded:true};
    item.balance+=interest;item.interest+=interest;totalInterest+=interest;
   }
-  let extra=extraMinor+items.filter(x=>x.paidOffMonth!==null&&x.paidOffMonth<months).reduce((sum,x)=>sum+(originalMinimum.get(x.id)||0),0);\n  if(!Number.isSafeInteger(extra))return {possible:false,months:null,totalInterest:null,items,horizonExceeded:true,invalid:true};
+  let extra=extraMinor+items.filter(x=>x.paidOffMonth!==null&&x.paidOffMonth<months).reduce((sum,x)=>sum+(originalMinimum.get(x.id)||0),0);
+  if(!Number.isSafeInteger(extra))return {possible:false,months:null,totalInterest:null,items,horizonExceeded:true,invalid:true};
   for(const item of items){
    if(item.balance<=0)continue;
    const payment=Math.min(item.balance,item.minimum);
