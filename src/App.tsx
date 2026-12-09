@@ -78,7 +78,7 @@ export default function App(){
  const income=current.filter(t=>t.transaction_type==="income").reduce((s,t)=>s+Number(t.amount_minor||0),0),expense=current.filter(t=>t.transaction_type==="expense").reduce((s,t)=>s+Number(t.amount_minor||0),0),refund=current.filter(t=>t.transaction_type==="refund").reduce((s,t)=>s+Number(t.amount_minor||0),0),spent=expense-refund;
  const savingsContributions=savingsEntries.filter(x=>x.entry_type==="contribution"&&inPeriod(x.entry_date)).reduce((s,x)=>s+Number(x.amount_minor||0),0),savingsWithdrawals=savingsEntries.filter(x=>x.entry_type==="withdrawal"&&inPeriod(x.entry_date)).reduce((s,x)=>s+Number(x.amount_minor||0),0),debtCashPayments=debtPayments.filter(x=>inPeriod(x.payment_date)).reduce((s,x)=>s+Number(x.amount_minor||0),0);
  const available=Number(budget?.starting_balance_minor||0)+income-expense+refund-savingsContributions+savingsWithdrawals-debtCashPayments;
- const debtExtraValid=/^\d+(?:\.\d{1,2})?$/.test(extraDebtPayment.trim())&&Number(extraDebtPayment)>=0&&Number.isFinite(Number(extraDebtPayment));
+ const debtExtraValid=/^\d+(?:\.\d{1,2})?$/.test(extraDebtPayment.trim())&&Number(extraDebtPayment)>=0&&Number.isFinite(Number(extraDebtPayment))&&(()=>{try{cents(extraDebtPayment);return true;}catch{return false;}})();
   const debtPlan=useMemo(()=>simulateDebtPlan(debts,debtStrategy,debtExtraValid?cents(extraDebtPayment):0),[debts,debtStrategy,extraDebtPayment,debtExtraValid]);
  const filtered=tx.filter(t=>(t.description||"").toLowerCase().includes(search.toLowerCase()));
  const rows:any=active==="Transactions"?filtered:active==="Envelopes"?env:active==="Calendar"?events:active==="Savings"?funds:active==="Goals"?goals:active==="Debt"?debts:[];
