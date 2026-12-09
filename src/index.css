@@ -211,3 +211,21 @@ h1{font-size:38px;letter-spacing:-.7px;margin:0 0 8px;color:#3e3034}
 .budget-view-switch button{border:0;background:transparent;color:#816e75;padding:8px 15px;border-radius:16px;font-size:12px}
 .budget-view-switch button.active{background:#fff;color:#bd7188;box-shadow:0 1px 5px #00000012}
 @media(max-width:760px){.month-tabs{gap:5px}.month-tabs button{padding:7px 10px;font-size:11px}.month-tabs select{margin-left:0}.budget-view-switch{margin-bottom:14px}}
+
+.dashboard-trends{margin-top:19px}
+.trend-legend{display:flex;gap:18px;font-size:12px;color:#897980;margin:8px 0 14px}
+.trend-legend span{display:flex;align-items:center;gap:7px}
+.trend-legend i{display:inline-block;width:9px;height:9px;border-radius:3px}
+.legend-income,.income-bar{background:#8da88b}
+.legend-expense,.expense-bar{background:#cc8297}
+.trend-bars{height:180px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;border-bottom:1px solid #eee3e6;padding:10px 5px 0}
+.trend-month{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:#8b7a80;font-size:11px}
+.trend-columns{height:145px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:5px}
+.trend-bar{width:min(28px,38%);min-height:3px;border-radius:6px 6px 0 0;transition:height .2s ease}
+.category-breakdown{padding:12px 0;border-bottom:1px solid #f0e8ea}
+.category-breakdown>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}
+.category-breakdown strong{font-weight:600;color:#514348}
+.category-breakdown span{color:#86777c;font-variant-numeric:tabular-nums}
+.category-breakdown .progress-track{height:7px;background:#f5ecef;border-radius:8px;overflow:hidden}
+.positive-amount{color:#789477}
+@media(max-width:760px){.trend-bars{height:150px;gap:6px}.trend-columns{height:115px}.trend-bar{width:35%}}
