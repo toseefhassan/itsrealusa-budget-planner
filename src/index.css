@@ -335,3 +335,67 @@ html[data-theme="dark"] .auth-card small{color:var(--muted)}
 html[data-theme="dark"] .yearly-chart,html[data-theme="dark"] .debt-plan-row{border-color:var(--line)}
 html[data-theme="dark"] .debt-plan-panel .panel-heading select{background:var(--field);border-color:var(--line);color:var(--text)}
 html[data-theme="dark"] .appearance-toggle button.selected{background:var(--surface-accent);border-color:var(--planner-accent)}
+
+
+/* Colorway is a planner-wide theme, not just a primary button color. */
+:root{
+ --planner-accent:#c87991;
+ --planner-accent-soft:color-mix(in srgb,var(--planner-accent) 13%,white);
+ --planner-accent-mid:color-mix(in srgb,var(--planner-accent) 25%,white);
+ --planner-accent-hover:color-mix(in srgb,var(--planner-accent) 82%,#39232c);
+ --planner-accent-ink:color-mix(in srgb,var(--planner-accent) 70%,#45333b);
+ --planner-accent-line:color-mix(in srgb,var(--planner-accent) 28%,#eadfe2);
+ --planner-accent-glow:color-mix(in srgb,var(--planner-accent) 18%,transparent);
+}
+html[data-theme="dark"]{
+ --planner-accent-soft:color-mix(in srgb,var(--planner-accent) 20%,#211f25);
+ --planner-accent-mid:color-mix(in srgb,var(--planner-accent) 32%,#29262e);
+ --planner-accent-hover:color-mix(in srgb,var(--planner-accent) 84%,white);
+ --planner-accent-ink:color-mix(in srgb,var(--planner-accent) 65%,#f4eaf0);
+ --planner-accent-line:color-mix(in srgb,var(--planner-accent) 35%,#403943);
+ --planner-accent-glow:color-mix(in srgb,var(--planner-accent) 25%,transparent);
+}
+/* Primary and secondary actions */
+.brand-mark,.primary-button,.submit-button,.auth-submit{background:var(--planner-accent);border-color:var(--planner-accent);transition:background .18s,border-color .18s,box-shadow .18s,transform .18s}
+.primary-button:hover,.submit-button:hover,.auth-submit:hover{background:var(--planner-accent-hover);border-color:var(--planner-accent-hover);box-shadow:0 5px 16px var(--planner-accent-glow)}
+.outline-button:hover,.period-button:hover,.text-button:hover,.more-button:hover{border-color:var(--planner-accent-line);background:var(--planner-accent-soft);color:var(--planner-accent-ink)}
+.text-button,.panel-accent,.eyebrow,.empty-state,.password-toggle,.auth-links button,.signed-in-bar button{color:var(--planner-accent-ink)}
+/* Persistent colorway touches across the shell and interactive states */
+.nav-link{transition:background .18s,color .18s,transform .18s}
+.nav-link:hover{background:var(--planner-accent-soft);color:var(--planner-accent-ink)}
+.nav-link.active{background:var(--planner-accent-mid);color:var(--planner-accent-ink);box-shadow:inset 3px 0 0 var(--planner-accent)}
+.icon-button:hover,.mobile-menu:hover,.mobile-close:hover{background:var(--planner-accent-soft);color:var(--planner-accent-ink)}
+.notification-button i{background:var(--planner-accent)}
+.balance-card{background:linear-gradient(125deg,var(--planner-accent-soft),color-mix(in srgb,var(--planner-accent) 7%,var(--surface)));border-color:var(--planner-accent-line)}
+.card-icon.rose,.transaction-icon,.placeholder-icon,.savings-illustration,.bill-date{background:var(--planner-accent-soft);color:var(--planner-accent-ink)}
+.balance-decoration{color:var(--planner-accent);opacity:.19}
+.progress-fill,.envelope-progress-fill:not(.over),.savings-fill{background:var(--planner-accent)}
+.progress-track,.envelope-progress-track{background:color-mix(in srgb,var(--planner-accent) 10%,var(--surface-soft))}
+.category-dot.dot-rose,.legend-expense,.expense-bar{background:var(--planner-accent)}
+.trend-legend .legend-expense{background:var(--planner-accent)}
+.category-breakdown .progress-track>div{background:var(--planner-accent)}
+.month-tabs button.selected,.budget-view-switch button.active{background:var(--planner-accent);border-color:var(--planner-accent);color:#fff}
+.budget-view-switch{background:var(--planner-accent-soft)}
+.type-switch button.selected{color:var(--planner-accent-ink);box-shadow:0 1px 5px var(--planner-accent-glow)}
+.transaction-modal input:focus,.transaction-modal select:focus,.auth-card input:focus,.settings-panel input:focus,.settings-panel select:focus,.note-panel textarea:focus,.search-field:focus-within{border-color:var(--planner-accent);box-shadow:0 0 0 3px var(--planner-accent-glow)}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--planner-accent)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--planner-accent);outline-offset:3px}
+.setup-guide-number,.colorway-check{color:var(--planner-accent)}
+.setup-guide-grid article:hover,.summary-card:hover,.panel:hover{border-color:var(--planner-accent-line)}
+.setup-guide-grid article{transition:border-color .18s,background .18s}
+.setup-guide-grid article:hover{background:var(--planner-accent-soft)}
+.colorway-option:hover{background:var(--planner-accent-soft);border-color:var(--planner-accent)}
+.colorway-option.selected{background:var(--planner-accent-soft);border-color:var(--planner-accent);box-shadow:0 0 0 3px var(--planner-accent-glow)}
+.appearance-toggle button.selected{background:var(--planner-accent-soft);border-color:var(--planner-accent)}
+.appearance-toggle button svg{color:var(--planner-accent-ink)}
+/* Night theme uses the chosen colorway for the same accents and hover states. */
+html[data-theme="dark"] .brand-mark,html[data-theme="dark"] .primary-button,html[data-theme="dark"] .submit-button,html[data-theme="dark"] .auth-submit{color:#fff}
+html[data-theme="dark"] .nav-link:hover{background:var(--planner-accent-soft);color:var(--planner-accent-ink)}
+html[data-theme="dark"] .nav-link.active{background:var(--planner-accent-soft);color:var(--planner-accent-ink);box-shadow:inset 3px 0 0 var(--planner-accent)}
+html[data-theme="dark"] .balance-card{background:linear-gradient(125deg,var(--planner-accent-soft),color-mix(in srgb,var(--planner-accent) 12%,var(--surface)));border-color:var(--planner-accent-line)}
+html[data-theme="dark"] .card-icon.rose,html[data-theme="dark"] .transaction-icon,html[data-theme="dark"] .placeholder-icon,html[data-theme="dark"] .savings-illustration,html[data-theme="dark"] .bill-date{background:var(--planner-accent-soft);color:var(--planner-accent-ink)}
+html[data-theme="dark"] .outline-button:hover,html[data-theme="dark"] .period-button:hover,html[data-theme="dark"] .icon-button:hover{background:var(--planner-accent-soft);border-color:var(--planner-accent-line);color:var(--planner-accent-ink)}
+html[data-theme="dark"] .type-switch button.selected{background:var(--planner-accent-mid);color:var(--planner-accent-ink)}
+html[data-theme="dark"] .setup-guide-grid article:hover{background:var(--planner-accent-soft);border-color:var(--planner-accent-line)}
+html[data-theme="dark"] .month-tabs button.selected,html[data-theme="dark"] .budget-view-switch button.active{background:var(--planner-accent);color:#fff}
+html[data-theme="dark"] .progress-track,html[data-theme="dark"] .envelope-progress-track{background:color-mix(in srgb,var(--planner-accent) 14%,#45404a)}
