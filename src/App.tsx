@@ -10,12 +10,15 @@ const icons:any={Home:LayoutDashboard,Today:Sun,"Monthly Budget":Wallet,Transact
 const tables:any={Transactions:"transactions",Envelopes:"envelopes",Calendar:"calendar_events",Savings:"savings_funds",Goals:"goals",Debt:"debts"};
 async function fetchAllRows(query:any){const all:any[]=[];let from=0;while(true){const {data,error}=await query.range(from,from+999);if(error)throw error;const page=data||[];all.push(...page);if(page.length<1000)break;from+=1000;}return {data:all,error:null};}
 function simulateDebtPlan(debts:R[],strategy:string,extraMinor:number){
+ const invalidDebt=debts.some(d=>{
+  const balance=Number(d.current_balance_minor??0),minimum=Number(d.minimum_payment_minor??0),apr=Number(d.apr_basis_points??0);
+  return !Number.isSafeInteger(balance)||balance<0||!Number.isSafeInteger(minimum)||minimum<0||!Number.isSafeInteger(apr)||apr<0;
+ });
+ if(invalidDebt||!Number.isSafeInteger(extraMinor)||extraMinor<0)return {possible:false,months:null,totalInterest:null,items:[],horizonExceeded:false,invalid:true};
  const items=debts.map(d=>{
   const balance=Number(d.current_balance_minor??0),minimum=Number(d.minimum_payment_minor??0),apr=Number(d.apr_basis_points??0);
-  if(!Number.isSafeInteger(balance)||balance<0||!Number.isSafeInteger(minimum)||minimum<0||!Number.isSafeInteger(apr)||apr<0)return null;
   return {id:d.id,name:d.name,balance,minimum,apr,interest:0,paidOffMonth:balance===0?0:null};
  });
- if(items.some(x=>x===null)||!Number.isSafeInteger(extraMinor)||extraMinor<0)return {possible:false,months:null,totalInterest:null,items:[],horizonExceeded:false,invalid:true};
  if(!items.length)return {possible:true,months:0,totalInterest:0,items:[],horizonExceeded:false};
  const originalMinimum=new Map(items.map(x=>[x.id,x.minimum]));
  let totalInterest=0,months=0;
