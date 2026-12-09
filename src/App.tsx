@@ -3,52 +3,13 @@ import type {FormEvent} from "react";
 import {LayoutDashboard,Sun,Wallet,ReceiptText,Mail,CalendarDays,PiggyBank,Target,CreditCard,ChartNoAxesCombined,Settings,Plus,Search,Trash2,Download,RefreshCw,X,Check,Sparkles,Menu,ArrowUpRight,ArrowDownRight} from "lucide-react";
 import {supabase} from "./lib/supabase";
 import {mutateOfflineAware,mutateFinancialOfflineAware,saveSnapshot} from "./lib/offlineStore";
+import {simulateDebtPlan} from "./lib/debtPlan.mjs";
 type R=Record<string,any>;
 const pages=["Home","Today","Monthly Budget","Transactions","Envelopes","Calendar","Savings","Goals","Debt","Yearly Review","Settings"];
 const nav=[["Overview","Home","Today"],["YOUR MONEY","Monthly Budget","Transactions","Envelopes","Calendar"],["YOUR PLANS","Savings","Goals","Debt","Yearly Review"]];
 const icons:any={Home:LayoutDashboard,Today:Sun,"Monthly Budget":Wallet,Transactions:ReceiptText,Envelopes:Mail,Calendar:CalendarDays,Savings:PiggyBank,Goals:Target,Debt:CreditCard,"Yearly Review":ChartNoAxesCombined,Settings};
 const tables:any={Transactions:"transactions",Envelopes:"envelopes",Calendar:"calendar_events",Savings:"savings_funds",Goals:"goals",Debt:"debts"};
 async function fetchAllRows(query:any){const all:any[]=[];let from=0;while(true){const {data,error}=await query.range(from,from+999);if(error)throw error;const page=data||[];all.push(...page);if(page.length<1000)break;from+=1000;}return {data:all,error:null};}
-function simulateDebtPlan(debts:R[],strategy:string,extraMinor:number){
- const invalidDebt=debts.some(d=>{
-  const balance=Number(d.current_balance_minor??0),minimum=Number(d.minimum_payment_minor??0),apr=Number(d.apr_basis_points??0);
-  return !Number.isSafeInteger(balance)||balance<0||!Number.isSafeInteger(minimum)||minimum<0||!Number.isSafeInteger(apr)||apr<0;
- });
- if(invalidDebt||!Number.isSafeInteger(extraMinor)||extraMinor<0)return {possible:false,months:null,totalInterest:null,items:[],horizonExceeded:false,invalid:true};
- const items=debts.map(d=>{
-  const balance=Number(d.current_balance_minor??0),minimum=Number(d.minimum_payment_minor??0),apr=Number(d.apr_basis_points??0);
-  return {id:d.id,name:d.name,balance,minimum,apr,interest:0,paidOffMonth:balance===0?0:null};
- });
- if(!items.length)return {possible:true,months:0,totalInterest:0,items:[],horizonExceeded:false};
- const originalMinimum=new Map(items.map(x=>[x.id,x.minimum]));
- let totalInterest=0,months=0;
- while(items.some(x=>x.balance>0)&&months<1200){
-  months++;
-  for(const item of items){
-   if(item.balance<=0)continue;
-   const interest=Math.round(item.balance*item.apr/120000);
-   if(!Number.isSafeInteger(interest)||!Number.isSafeInteger(item.balance+interest)||!Number.isSafeInteger(item.interest+interest)||!Number.isSafeInteger(totalInterest+interest))return {possible:false,months:null,totalInterest:null,items,horizonExceeded:true,invalid:true};
-   item.balance+=interest;item.interest+=interest;totalInterest+=interest;
-  }
-  let extra=extraMinor+items.filter(x=>x.paidOffMonth!==null&&x.paidOffMonth<months).reduce((sum,x)=>sum+(originalMinimum.get(x.id)||0),0);
-  if(!Number.isSafeInteger(extra))return {possible:false,months:null,totalInterest:null,items,horizonExceeded:true,invalid:true};
-  for(const item of items){
-   if(item.balance<=0)continue;
-   const payment=Math.min(item.balance,item.minimum);
-   item.balance-=payment;
-   if(item.balance===0&&item.paidOffMonth===null)item.paidOffMonth=months;
-  }
-  const priority=items.filter(x=>x.balance>0).sort((a,b)=>strategy==="snowball"?(a.balance-b.balance)||(b.apr-a.apr):(b.apr-a.apr)||(a.balance-b.balance));
-  for(const item of priority){
-   if(extra<=0)break;
-   const payment=Math.min(item.balance,extra);
-   item.balance-=payment;extra-=payment;
-   if(item.balance===0&&item.paidOffMonth===null)item.paidOffMonth=months;
-  }
- }
- const possible=!items.some(x=>x.balance>0);
- return {possible,months:possible?months:null,totalInterest:possible?totalInterest:null,items:items.sort((a,b)=>(a.paidOffMonth??1201)-(b.paidOffMonth??1201)),horizonExceeded:!possible,invalid:false};
-}
 function localDateString(d=new Date()){const year=d.getFullYear(),month=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return year+"-"+month+"-"+day;}
 function monthEndString(value:string){const [year,month]=value.split("-").map(Number);return localDateString(new Date(year,month,0));}
 const today=()=>localDateString(), month=()=>today().slice(0,7)+"-01", cents=(v:any)=>{const raw=String(v??"").trim();if(!/^\d+(?:\.\d{1,2})?$/.test(raw))throw new Error("Enter a valid amount with no more than 2 decimal places.");const [whole,fraction=""]=raw.split(".");const minor=Number(whole)*100+Number((fraction+"00").slice(0,2));if(!Number.isSafeInteger(minor))throw new Error("That amount is too large.");return minor;}, dollars=(v:any,c="USD")=>new Intl.NumberFormat(undefined,{style:"currency",currency:c}).format(Number(v||0)/100), date=(v:string)=>v?new Date(v+"T12:00:00").toLocaleDateString():"";
