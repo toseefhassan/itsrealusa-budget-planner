@@ -258,3 +258,5 @@ h1{font-size:38px;letter-spacing:-.7px;margin:0 0 8px;color:#3e3034}
 [data-theme="dark"] .setup-balance p,[data-theme="dark"] .welcome-row p,[data-theme="dark"] .panel-heading p,[data-theme="dark"] .card-foot{color:#b9aab0}
 [data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea,[data-theme="dark"] .month-tabs button{background:#302a2f;color:#f3eaee;border-color:#51434b}
 [data-theme="dark"] .balance-card{background:#3a2b32}
+
+.envelope-progress{margin-top:9px;max-width:320px}.envelope-progress-track{height:7px;border-radius:9px;background:#f1e8eb;overflow:hidden}.envelope-progress-fill{height:100%;border-radius:9px;background:#8da88b;transition:width .2s ease}.envelope-progress-fill.over{background:#cf7777}.envelope-progress small{display:block;margin-top:5px;font-size:10px;color:#918087}.envelope-progress:has(.over) small{color:#bd6262}[data-theme="dark"] .envelope-progress-track{background:#40363d}
