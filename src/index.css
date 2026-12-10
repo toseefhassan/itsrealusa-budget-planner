@@ -600,3 +600,41 @@ html[data-theme="dark"] .progress-track,html[data-theme="dark"] .envelope-progre
  .home-category-row,.home-category-row strong,.home-category-row b{font-size:10px}
  .home-left-total strong{font-size:23px}
 }
+
+
+/* Balanced typography pass across planner: slightly clearer, without oversized UI. */
+:root{font-size:14px}
+.breadcrumb{font-size:12px}
+.eyebrow{font-size:11px}
+.welcome-row p,.panel-heading p{font-size:13px}
+.card-top{font-size:12px}
+.card-foot{font-size:11px}
+.nav-link{font-size:14px}
+.brand-caption{font-size:11px}
+.profile-copy strong{font-size:12px}
+.profile-copy span{font-size:11px}
+.text-button,.more-button{font-size:12px}
+.category-row,.category-row strong{font-size:13px}
+.category-row small{font-size:11px}
+.bill-copy strong{font-size:13px}
+.bill-copy span{font-size:11px}
+.bill-amount,.transaction-amount{font-size:13px}
+.transaction-copy strong{font-size:13px}
+.transaction-copy span{font-size:11px}
+.muted-empty,.placeholder-panel p{font-size:12px}
+.data-row{font-size:12px}
+.data-main strong{font-size:13px}
+.data-main span{font-size:11px}
+.savings-main span,.note-panel p{font-size:11px}
+.settings-panel label,.transaction-modal label{font-size:12px}
+.transaction-modal input,.transaction-modal select{font-size:13px}
+.month-tabs button,.month-tabs select{font-size:12px}
+.budget-view-switch button{font-size:12px}
+.trend-legend{font-size:11px}
+@media(max-width:760px){
+ .nav-link{font-size:14px}
+ .welcome-row p,.panel-heading p{font-size:12px}
+ .category-row,.category-row strong{font-size:12px}
+ .bill-copy strong,.transaction-copy strong{font-size:12px}
+ .month-tabs button{font-size:11px}
+}
