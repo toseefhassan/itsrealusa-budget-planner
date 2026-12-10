@@ -399,3 +399,30 @@ html[data-theme="dark"] .type-switch button.selected{background:var(--planner-ac
 html[data-theme="dark"] .setup-guide-grid article:hover{background:var(--planner-accent-soft);border-color:var(--planner-accent-line)}
 html[data-theme="dark"] .month-tabs button.selected,html[data-theme="dark"] .budget-view-switch button.active{background:var(--planner-accent);color:#fff}
 html[data-theme="dark"] .progress-track,html[data-theme="dark"] .envelope-progress-track{background:color-mix(in srgb,var(--planner-accent) 14%,#45404a)}
+
+
+/* Reference-matched Getting started page */
+.reference-setup{max-width:1125px;margin:0 auto;padding:4px 0 42px}
+.reference-setup-heading{margin:0 0 28px}
+.reference-setup-heading h2{font-family:'Playfair Display',serif;font-size:29px;font-weight:600;color:#382f2e;margin:0 0 5px}
+.reference-setup-heading p{font-size:13px;color:#8f7e7c;margin:0}
+.reference-setup-card{background:#fff;border:1px solid #eee3e5;border-radius:18px;padding:23px 27px;margin:0 0 18px;color:#403638}
+.reference-setup-card>strong,.reference-setup-card>div>strong,.reference-section-list strong{display:block;font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#392f30}
+.reference-setup-card p{font-size:13px;line-height:1.55;color:#5f5354;margin:4px 0 13px}
+.reference-setup-card select{width:238px;max-width:100%;height:30px;border:1px solid #cfc8c8;border-radius:3px;background:#fff;color:#342e2e;padding:3px 7px;font-size:12px}
+.reference-setup-inline{display:flex;align-items:center;gap:10px}
+.reference-setup-inline input{width:275px;max-width:100%;height:42px;border:1px solid #e6dfe0;border-radius:9px;padding:0 12px;font-size:13px;color:#55494b;background:#fff}
+.reference-setup-inline .primary-button{height:38px}
+.reference-rollover{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.reference-rollover p{margin-bottom:0}
+.reference-rollover-status{flex:none;border-radius:20px;background:#f5e6e9;color:#a45f70;padding:7px 12px;font-size:11px;font-weight:600}
+.reference-section-title{margin:25px 0 14px}
+.reference-section-title h3{font-family:'Playfair Display',serif;font-size:18px;margin:0;color:#3e3334}
+.reference-section-list{padding:20px 27px}
+.reference-section-list>div{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid #eee7e8}
+.reference-section-list>div:last-child{padding:0;margin:0;border:0}
+.reference-section-list p{font-size:12px;line-height:1.6;color:#8c7e80;margin:3px 0 0}
+.reference-setup-note{font-size:11px;color:#96898b;margin:0 3px}
+.track-spending-button{width:100%;height:43px;margin:0 0 17px;border:0;border-radius:24px;background:var(--planner-accent,#c87991);color:#fff;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:700;box-shadow:0 3px 10px #c8799126}
+.track-spending-button:hover{filter:brightness(.96);transform:translateY(-1px)}
+@media(max-width:700px){.reference-setup{padding-top:0}.reference-setup-heading h2{font-size:25px}.reference-setup-card{padding:19px;border-radius:14px}.reference-rollover{align-items:flex-start;flex-direction:column}.reference-section-list{padding:18px 19px}}
