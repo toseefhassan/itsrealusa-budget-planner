@@ -432,3 +432,8 @@ html[data-theme="dark"] .progress-track,html[data-theme="dark"] .envelope-progre
 .reference-rollover-switch.is-on{background:var(--planner-accent,#c87991)}
 .reference-rollover-switch.is-on span{transform:translateX(24px)}
 .reference-rollover-switch:focus-visible{outline:3px solid var(--planner-accent-glow,#c8799140);outline-offset:3px}
+
+/* Setup is a focused onboarding screen: no budget month controls or budget dashboard around it. */
+.panel:has(> .reference-setup) > :not(.reference-setup){display:none!important}
+.panel:has(> .reference-setup){border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;max-width:1125px;margin:0 auto!important}
+.reference-setup{width:100%}
