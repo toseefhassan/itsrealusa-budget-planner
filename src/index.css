@@ -1460,3 +1460,63 @@ html[data-theme="dark"] .home-notes textarea{background:var(--field);border-colo
 @media(max-width:900px){.home-lower-grid{grid-template-columns:1fr 1fr}.home-distribution,.home-left-panel{height:auto}.home-budget-grid{grid-template-columns:repeat(auto-fit,minmax(78px,1fr))}}
 @media(max-width:700px){.home-month-control{padding:14px;margin-bottom:14px}.home-year-row{flex-wrap:wrap}.home-year-row strong{font-size:16px}.month-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.month-tabs button{width:100%;min-width:0;height:34px;padding:0 3px}.home-metrics{grid-template-columns:1fr;gap:9px}.home-metric{min-height:100px;padding:17px 18px}.home-metric strong{font-size:25px}.home-section{margin-top:19px}.home-section-heading h2{font-size:15px}.home-bills{padding:5px 12px}.home-bill-row{grid-template-columns:60px 18px 7px minmax(0,1fr) auto;gap:7px;min-height:48px}.home-bill-date{font-size:10px}.home-bill-title,.home-bill-row>strong{font-size:10px}.home-budget-chart{padding:16px 12px 12px}.home-budget-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 5px}.home-budget-bars{height:91px}.home-budget-category>strong{font-size:10px}.home-budget-category>small{font-size:9px}.home-lower-grid{grid-template-columns:1fr;gap:2px}.home-distribution,.home-left-panel{padding:17px}.home-donut{width:160px;height:160px}.home-donut>div{width:104px;height:104px}.home-category-row{min-height:35px}.home-category-row strong,.home-category-row b{font-size:10px}.home-left-total strong{font-size:25px}}
 @media(max-width:380px){.home-bill-row{grid-template-columns:53px 17px 6px minmax(0,1fr) auto;gap:5px}.home-bill-title,.home-bill-row>strong{font-size:9px}.home-budget-category>small{white-space:normal}.home-year-row{gap:7px}.month-context{font-size:10px}}
+
+
+/* Phase 4 — clearer daily priorities and progress */
+.today-page{max-width:1180px;gap:20px}
+.today-wealth-card{background:linear-gradient(115deg,var(--surface-accent),var(--surface));border-color:var(--planner-accent-line);box-shadow:0 8px 26px #33202a08}
+.today-wealth-item>span,.today-stat-card>span{color:var(--muted)}
+.today-wealth-item>strong,.today-stat-card>strong{color:var(--text)}
+.today-wealth-item>small,.today-stat-card>small{color:var(--muted)}
+.today-stat-card.safe{background:var(--surface-accent);border:1px solid var(--planner-accent-line)}
+.today-stat-card.pink{background:var(--surface-soft);border:1px solid var(--line)}
+.today-daily-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.today-daily-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:17px 20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 4px 16px #33202a06}
+.today-daily-card>span{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.25px}
+.today-daily-card>strong{font-size:23px;line-height:1.2;font-weight:750;letter-spacing:-.5px;color:var(--text);overflow-wrap:anywhere}
+.today-daily-card>small{font-size:10px;color:var(--muted)}
+.today-next-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border:1px solid var(--planner-accent-line);border-radius:17px;background:linear-gradient(110deg,var(--surface-accent),var(--surface))}
+.today-next-card>div:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+.today-next-kicker{font-size:10px;font-weight:800;letter-spacing:.8px;color:var(--planner-accent)}
+.today-next-card>div:first-child>strong{font-size:18px;color:var(--text);overflow-wrap:anywhere}
+.today-next-card small,.today-next-amount span{font-size:11px;color:var(--muted)}
+.today-next-amount{display:flex;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap}
+.today-next-amount strong{font-size:21px;color:var(--text)}
+.today-overdue-count{padding:6px 10px;border-radius:30px;background:#fbe9e8;color:#a64d49;font-size:10px;font-weight:800}
+.today-overdue-panel{padding:8px 20px;border-color:#efd9d7}
+.today-overdue-row{display:grid;grid-template-columns:70px minmax(0,1fr) auto auto;align-items:center;gap:12px;min-height:49px;border-bottom:1px solid var(--line)}
+.today-overdue-row:last-child{border-bottom:0}
+.today-overdue-date{font-size:11px;color:var(--muted);font-weight:650}
+.today-overdue-title{font-size:12px;color:var(--text);font-weight:600}
+.today-overdue-row>strong{font-size:12px;color:var(--text)}
+.today-overdue-action{border:1px solid var(--line);background:var(--surface-soft);color:var(--text);border-radius:8px;padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer}
+.today-goal-row{grid-template-columns:104px minmax(0,1fr) 80px}
+.today-goal-main{display:flex;flex-direction:column;gap:8px;min-width:0}
+.today-goal-track{height:7px;border-radius:10px;background:var(--surface-soft);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.today-goal-track span{display:block;height:100%;border-radius:10px;background:var(--planner-accent);transition:width .25s ease}
+.today-goal-name{font-weight:650}
+.today-panel,.today-link-button{background:var(--surface);border-color:var(--line);color:var(--text)}
+.today-section-heading h2{color:var(--text)}
+.today-coming-row,.today-goal-row{border-color:var(--line);color:var(--text)}
+.today-date,.today-goal-date{color:var(--muted)}
+.today-coming-title,.today-goal-name,.today-coming-row>strong{color:var(--text)}
+.today-notes-panel textarea{background:var(--field);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .today-wealth-card,html[data-theme="dark"] .today-next-card{background:linear-gradient(110deg,#30252d,var(--surface));border-color:#59414f}
+html[data-theme="dark"] .today-stat-card.safe{background:#25352b;border-color:#405b49}
+html[data-theme="dark"] .today-stat-card.pink{background:var(--surface-soft);border-color:var(--line)}
+html[data-theme="dark"] .today-overdue-count{background:#482b2a;color:#f1aaa3}
+html[data-theme="dark"] .today-overdue-panel{border-color:#62403d}
+@media(max-width:760px){
+ .today-daily-grid{grid-template-columns:1fr;gap:8px}
+ .today-daily-card{padding:14px 16px}
+ .today-daily-card>strong{font-size:21px}
+ .today-next-card{padding:16px;gap:10px}
+ .today-next-card>div:first-child>strong{font-size:15px}
+ .today-next-amount strong{font-size:17px}
+ .today-overdue-panel{padding:5px 10px}
+ .today-overdue-row{grid-template-columns:48px minmax(0,1fr) auto;gap:7px;min-height:52px}
+ .today-overdue-row>strong{grid-column:2;grid-row:2;font-size:10px}
+ .today-overdue-action{grid-column:3;grid-row:1 / span 2;padding:7px}
+ .today-goal-row{grid-template-columns:88px minmax(0,1fr) 50px;gap:7px}
+ .today-goal-track{height:6px}
+}
