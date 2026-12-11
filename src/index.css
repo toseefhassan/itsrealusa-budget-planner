@@ -837,3 +837,60 @@ body{font-size:15px}
 .today-notes-panel textarea{width:100%;min-height:112px;resize:vertical;border:1px solid #e5dfe1;border-radius:9px;padding:15px;font-family:inherit;font-size:13px;line-height:1.5;color:#4d4145;background:#fff;outline-color:var(--planner-accent)}
 .today-notes-panel .primary-button{align-self:flex-end;min-height:40px}
 @media(max-width:760px){.today-page{gap:16px}.today-wealth-card{grid-template-columns:1fr;gap:20px;padding:23px 21px;min-height:0}.today-wealth-item+.today-wealth-item{padding:18px 0 0;border-top:1px solid #eadde1}.today-wealth-item>strong{font-size:37px}.today-stat-grid{grid-template-columns:1fr;gap:10px}.today-stat-card{min-height:110px;padding:18px 20px}.today-stat-card>strong{font-size:26px}.today-panel{padding:15px 14px}.today-coming-row{grid-template-columns:55px 18px 7px minmax(0,1fr) auto;gap:7px;min-height:48px}.today-coming-title,.today-coming-row>strong{font-size:11px}.today-date{font-size:10px}.today-section-heading h2{font-size:19px}.today-goals-panel{padding:12px 14px}.today-goal-row{grid-template-columns:95px minmax(0,1fr) 54px;gap:8px;min-height:54px}.today-status{font-size:9px;padding:6px 9px}.today-goal-name{font-size:11px}.today-goal-date{font-size:10px}.today-notes-panel{padding:15px}}
+
+
+/* Today dashboard — matched to the supplied visual reference */
+.today-page{max-width:1128px;display:flex;flex-direction:column;gap:22px}
+.today-wealth-card{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:34px 36px;background:linear-gradient(110deg,#f9e9ed 0%,#fff 100%);border:1px solid #eadde1;border-radius:23px;min-height:198px;align-items:center}
+.today-wealth-item{display:flex;flex-direction:column;gap:7px;min-width:0}
+.today-wealth-item+.today-wealth-item{padding-left:24px}
+.today-wealth-item>span{font-size:14px;color:#75666a;font-weight:600}
+.today-wealth-item>strong{font-family:Georgia,serif;font-size:48px;line-height:1.1;font-weight:600;color:#3d3033;letter-spacing:-1.4px}
+.today-wealth-item>small{font-size:12px;color:#8c7e82}
+.today-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.today-stat-card{min-height:142px;border-radius:19px;padding:23px 25px;display:flex;flex-direction:column;gap:7px}
+.today-stat-card.safe{background:#e9f2e8}.today-stat-card.pink{background:#f8e8ec}
+.today-stat-card>span{font-size:13px;color:#77696d;font-weight:600}
+.today-stat-card>strong{font-family:Georgia,serif;font-size:29px;line-height:1.2;color:#382c30}
+.today-stat-card>small{font-size:11px;color:#887b7e}
+.today-section{display:flex;flex-direction:column;gap:11px}
+.today-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.today-section-heading h2{font-family:Georgia,serif;font-size:21px;font-weight:600;color:#403236;margin:0}
+.today-link-button{border:1px solid #e9dfe2;background:#fff;border-radius:30px;padding:10px 16px;font-size:12px;font-weight:600;color:#47383d;box-shadow:0 2px 6px #39202a0b;cursor:pointer}
+.today-panel{background:#fff;border:1px solid #e9e1e3;border-radius:22px;padding:25px 28px}
+.today-coming-row{display:grid;grid-template-columns:76px 20px 9px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #eee9eb;color:#4e4145}
+.today-coming-row:last-child{border-bottom:0}
+.today-date{font-size:12px;color:#897b80;font-weight:600}
+.today-coming-row input{width:17px;height:17px;accent-color:#c87991;cursor:pointer}
+.today-dot{width:8px;height:8px;border-radius:50%;background:#c87991}.today-dot.green{background:#8aa68b}
+.today-coming-title{font-size:13px}.today-coming-row>strong{font-size:13px;color:#403438}.today-coming-row>strong.today-positive{color:#789477}
+.today-empty{margin:8px 0;color:#91858a;font-size:13px}
+.today-goals-panel{padding:23px 28px}
+.today-goal-row{display:grid;grid-template-columns:104px minmax(0,1fr) 80px;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid #eee9eb}
+.today-goal-row:last-child{border-bottom:0}
+.today-status{justify-self:start;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:700;white-space:nowrap}
+.today-status.progress{background:#fbf0db;color:#c68d35}.today-status.not-started{background:#f8e8ec;color:#a66f7e}.today-status.complete{background:#e8f2e9;color:#628668}
+.today-goal-name{font-size:13px;color:#514348}.today-goal-date{text-align:right;font-size:11px;color:#8b7c81;font-weight:600}
+.today-notes-section{margin-bottom:8px}
+.today-notes-panel{display:flex;flex-direction:column;gap:12px;padding:23px 28px}
+.today-notes-panel textarea{width:100%;min-height:112px;resize:vertical;border:1px solid #e5dfe1;border-radius:9px;padding:15px;font-family:inherit;font-size:13px;line-height:1.5;color:#4d4145;background:#fff;outline-color:#c87991}
+.today-notes-panel .primary-button{align-self:flex-end;min-height:40px}
+@media(max-width:760px){
+ .today-page{gap:16px}
+ .today-wealth-card{grid-template-columns:1fr;gap:20px;padding:23px 21px;min-height:0}
+ .today-wealth-item+.today-wealth-item{padding:18px 0 0;border-top:1px solid #eadde1}
+ .today-wealth-item>strong{font-size:37px}
+ .today-stat-grid{grid-template-columns:1fr;gap:10px}
+ .today-stat-card{min-height:110px;padding:18px 20px}
+ .today-stat-card>strong{font-size:26px}
+ .today-panel{padding:15px 14px}
+ .today-coming-row{grid-template-columns:55px 18px 7px minmax(0,1fr) auto;gap:7px;min-height:48px}
+ .today-coming-title,.today-coming-row>strong{font-size:11px}
+ .today-date{font-size:10px}
+ .today-section-heading h2{font-size:19px}
+ .today-goals-panel{padding:12px 14px}
+ .today-goal-row{grid-template-columns:95px minmax(0,1fr) 54px;gap:8px;min-height:54px}
+ .today-status{font-size:9px;padding:6px 9px}
+ .today-goal-name{font-size:11px}.today-goal-date{font-size:10px}
+ .today-notes-panel{padding:15px}
+}
