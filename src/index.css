@@ -638,3 +638,126 @@ html[data-theme="dark"] .progress-track,html[data-theme="dark"] .envelope-progre
  .bill-copy strong,.transaction-copy strong{font-size:12px}
  .month-tabs button{font-size:11px}
 }
+
+
+/* Site-wide readability and component scale: moderate increase across every planner view. */
+html{font-size:16px}
+body{font-size:15px}
+.content{padding-top:46px;padding-bottom:32px}
+.panel{padding:28px}
+.panel-heading h2{font-size:24px}
+.panel-heading p{font-size:14px}
+.welcome-row p{font-size:14px;line-height:1.55}
+.eyebrow{font-size:12px}
+.nav-link{min-height:49px;font-size:15px;gap:14px}
+.brand-name{font-size:21px}
+.brand-caption{font-size:12px}
+.primary-button{min-height:47px;font-size:14px;padding-left:22px;padding-right:22px}
+.period-button,.outline-button{min-height:44px;font-size:13px}
+.summary-card{padding:27px 29px;min-height:164px}
+.card-top{font-size:13px}
+.big-number{font-size:38px}
+.card-foot{font-size:12px}
+.category-row,.category-row strong{font-size:14px}
+.category-row small{font-size:12px}
+.bill-item{gap:15px;padding:13px 0}
+.bill-copy strong{font-size:14px}
+.bill-copy span{font-size:12px}
+.bill-amount,.transaction-amount{font-size:14px}
+.transaction-row{padding:15px 0}
+.transaction-copy strong{font-size:14px}
+.transaction-copy span{font-size:12px}
+.data-row{font-size:14px;padding:18px 0}
+.data-main strong{font-size:15px}
+.data-main span{font-size:12px}
+.budget-metrics>div{padding:20px}
+.budget-metrics span{font-size:13px}
+.budget-metrics strong{font-size:25px}
+.search-field{height:43px}
+.search-field input{font-size:13px}
+.note-panel textarea{font-size:14px;min-height:100px}
+.settings-panel label,.transaction-modal label{font-size:13px}
+.transaction-modal input,.transaction-modal select{height:46px;font-size:14px}
+.month-tabs button,.month-tabs select{min-height:35px;font-size:13px;padding:8px 14px}
+.budget-view-switch button{font-size:13px;padding:9px 16px}
+.footer{font-size:12px}
+
+/* Home dashboard: enlarge the chart labels, rows, cards and monthly controls together. */
+.home-month-control{margin-bottom:23px}
+.home-year-row strong{font-size:20px}
+.month-arrow{width:34px;height:34px}
+.month-context{font-size:13px}
+.month-tabs{gap:9px;margin:21px 0 14px}
+.month-tabs button{min-width:49px;height:36px;font-size:13px}
+.home-metrics{gap:18px;margin-bottom:24px}
+.home-metric{min-height:126px;padding:20px 22px;gap:8px;border-radius:16px}
+.home-metric>span{font-size:13px}
+.home-metric strong{font-size:30px}
+.home-metric small{font-size:12px}
+.home-section{margin-top:23px}
+.home-section-heading{margin-bottom:12px}
+.home-section-heading h2{font-size:20px}
+.home-white-panel{padding:20px 23px;border-radius:18px}
+.home-bills{padding:15px 23px}
+.home-bill-row{grid-template-columns:92px 20px 9px minmax(0,1fr) auto;gap:12px;min-height:48px;font-size:13px}
+.home-bill-date{font-size:12px}
+.home-bill-row input{width:17px;height:17px}
+.home-bill-dot{width:8px;height:8px}
+.home-bill-title{font-size:13px}
+.home-bill-row>strong{font-size:13px}
+.home-empty{font-size:13px;padding:30px 10px}
+.home-budget-chart{padding:22px 23px 16px;min-height:315px}
+.home-budget-grid{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:17px 11px}
+.home-budget-bars{height:132px;gap:6px}
+.home-budget-bars span{width:15px}
+.home-budget-category>strong{font-size:12px}
+.home-budget-category>small{font-size:11px}
+.home-chart-legend{font-size:12px;gap:21px}
+.home-lower-grid{gap:18px}
+.home-distribution{min-height:385px}
+.home-donut{width:188px;height:188px;margin-bottom:21px}
+.home-donut>div{width:120px;height:120px}
+.home-category-row{grid-template-columns:10px minmax(0,1fr) auto;gap:10px;min-height:36px;font-size:12px}
+.home-category-row>span{width:9px;height:9px}
+.home-category-row strong,.home-category-row b{font-size:12px}
+.home-left-panel{min-height:155px}
+.home-left-total{margin-bottom:16px}
+.home-left-total strong{font-size:28px}
+.home-left-total span{font-size:13px}
+.home-left-bar{height:21px}
+.home-left-legend{gap:10px 15px;margin-top:13px;font-size:11px}
+.home-left-foot{font-size:12px;line-height:1.6}
+.home-notes-section{margin-top:25px}
+.home-note-month{font-size:12px}
+.home-notes textarea{min-height:94px;padding:14px;font-size:14px}
+.home-notes .primary-button{height:40px;font-size:13px}
+@media(max-width:1050px){
+ .content{padding:36px 28px}
+ .panel{padding:23px}
+ .home-metric{padding:18px}
+}
+@media(max-width:760px){
+ .content{padding:27px 17px}
+ .panel{padding:19px}
+ .nav-link{font-size:14px;min-height:47px}
+ .summary-card{padding:17px;min-height:128px}
+ .big-number{font-size:28px}
+ .card-top{font-size:12px}
+ .card-foot{font-size:11px}
+ .panel-heading h2{font-size:20px}
+ .home-metrics{gap:10px}
+ .home-metric{min-height:104px;padding:17px 18px}
+ .home-metric strong{font-size:26px}
+ .home-metric>span{font-size:12px}
+ .home-metric small{font-size:11px}
+ .home-section-heading h2{font-size:18px}
+ .home-bill-row{grid-template-columns:68px 18px 7px minmax(0,1fr) auto;gap:7px;min-height:44px}
+ .home-bill-title,.home-bill-row>strong{font-size:11px}
+ .home-budget-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px}
+ .home-budget-bars{height:92px}
+ .home-budget-category>strong{font-size:10px}
+ .home-budget-category>small{font-size:9px}
+ .home-category-row,.home-category-row strong,.home-category-row b{font-size:10px}
+ .home-left-total strong{font-size:24px}
+ .home-notes textarea{font-size:13px}
+}
