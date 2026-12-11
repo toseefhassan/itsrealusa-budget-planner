@@ -988,3 +988,147 @@ body{font-size:15px}
 .calendar-upcoming-row input:checked,
 .home-bill-row input:checked,
 .today-coming-row input:checked{accent-color:#83a486}
+
+/* Complete night-theme surface coverage, including page-specific cards and dialogs */
+html[data-theme="dark"] .home-white-panel,
+html[data-theme="dark"] .home-bill-panel,
+html[data-theme="dark"] .home-notes,
+html[data-theme="dark"] .today-panel,
+html[data-theme="dark"] .today-notes-panel,
+html[data-theme="dark"] .calendar-card,
+html[data-theme="dark"] .calendar-upcoming-panel,
+html[data-theme="dark"] .calendar-day-modal,
+html[data-theme="dark"] .transaction-modal,
+html[data-theme="dark"] .yearly-chart,
+html[data-theme="dark"] .trend-panel,
+html[data-theme="dark"] .home-left-panel,
+html[data-theme="dark"] .home-distribution,
+html[data-theme="dark"] .home-budget-chart,
+html[data-theme="dark"] .home-notes-section,
+html[data-theme="dark"] .calendar-event-entry,
+html[data-theme="dark"] .calendar-entry-form{
+ background:var(--surface)!important;
+ color:var(--text);
+ border-color:var(--line)!important;
+}
+html[data-theme="dark"] .calendar-day,
+html[data-theme="dark"] .calendar-arrow,
+html[data-theme="dark"] .calendar-today-button,
+html[data-theme="dark"] .today-link-button,
+html[data-theme="dark"] .calendar-modal-footer .secondary-button,
+html[data-theme="dark"] .calendar-entry-form label input,
+html[data-theme="dark"] .calendar-entry-form label select,
+html[data-theme="dark"] .calendar-entry-form label textarea,
+html[data-theme="dark"] .today-notes-panel textarea,
+html[data-theme="dark"] .home-notes textarea{
+ background:var(--field)!important;
+ color:var(--text)!important;
+ border-color:var(--line)!important;
+}
+html[data-theme="dark"] .calendar-day:hover{background:var(--surface-accent)!important;border-color:var(--planner-accent)!important}
+html[data-theme="dark"] .calendar-day.is-today{border-color:var(--planner-accent)!important}
+html[data-theme="dark"] .calendar-month-nav h2,
+html[data-theme="dark"] .calendar-upcoming-heading h2,
+html[data-theme="dark"] .calendar-day-modal>.modal-heading h2,
+html[data-theme="dark"] .calendar-entry-form h3,
+html[data-theme="dark"] .calendar-event-entry-main strong,
+html[data-theme="dark"] .calendar-upcoming-row>strong,
+html[data-theme="dark"] .calendar-upcoming-title,
+html[data-theme="dark"] .calendar-day-number,
+html[data-theme="dark"] .calendar-entry-form label,
+html[data-theme="dark"] .calendar-weekdays span,
+html[data-theme="dark"] .today-section-heading h2,
+html[data-theme="dark"] .today-goal-name,
+html[data-theme="dark"] .today-coming-title,
+html[data-theme="dark"] .today-coming-row>strong,
+html[data-theme="dark"] .home-category-row strong,
+html[data-theme="dark"] .home-left-total strong{
+ color:var(--text);
+}
+html[data-theme="dark"] .calendar-day-preview small,
+html[data-theme="dark"] .calendar-upcoming-date,
+html[data-theme="dark"] .calendar-upcoming-heading span,
+html[data-theme="dark"] .calendar-event-entry-main small,
+html[data-theme="dark"] .calendar-help-text,
+html[data-theme="dark"] .calendar-entry-form label small,
+html[data-theme="dark"] .today-date,
+html[data-theme="dark"] .today-goal-date,
+html[data-theme="dark"] .today-empty,
+html[data-theme="dark"] .home-left-foot{
+ color:var(--muted);
+}
+html[data-theme="dark"] .calendar-help-text{background:var(--surface-soft)}
+html[data-theme="dark"] .calendar-upcoming-row,
+html[data-theme="dark"] .today-coming-row,
+html[data-theme="dark"] .today-goal-row,
+html[data-theme="dark"] .calendar-event-entry{border-color:var(--line)}
+html[data-theme="dark"] .calendar-modal-backdrop{background:#08070bdc}
+html[data-theme="dark"] .calendar-day-modal,
+html[data-theme="dark"] .transaction-modal{box-shadow:0 22px 70px #0009}
+html[data-theme="dark"] .calendar-event-actions button{color:var(--planner-accent)}
+html[data-theme="dark"] .home-donut>div{background:var(--surface)}
+html[data-theme="dark"] .home-chart-legend,
+html[data-theme="dark"] .home-left-legend{color:var(--muted)}
+html[data-theme="dark"] .home-category-row{border-color:var(--line)}
+html[data-theme="dark"] .home-bill-row,
+html[data-theme="dark"] .home-bill-panel{border-color:var(--line)}
+html[data-theme="dark"] .today-stat-card.safe{background:#26382f!important}
+html[data-theme="dark"] .today-stat-card.pink{background:#382b35!important}
+html[data-theme="dark"] .today-stat-card>strong{color:var(--text)}
+html[data-theme="dark"] .today-stat-card>span,
+html[data-theme="dark"] .today-stat-card>small{color:var(--muted)}
+html[data-theme="dark"] .today-wealth-card{background:linear-gradient(110deg,#382b35 0%,#252129 100%);border-color:var(--line)}
+html[data-theme="dark"] .today-wealth-item>strong{color:var(--text)}
+html[data-theme="dark"] .today-wealth-item>span,
+html[data-theme="dark"] .today-wealth-item>small{color:var(--muted)}
+html[data-theme="dark"] .today-wealth-item+.today-wealth-item{border-color:var(--line)}
+html[data-theme="dark"] .today-status.progress{background:#493a28;color:#e7bc77}
+html[data-theme="dark"] .today-status.not-started{background:#432e38;color:#e0a2b4}
+html[data-theme="dark"] .today-status.complete{background:#293d32;color:#a8d1ae}
+html[data-theme="dark"] .home-left-bar{background:var(--surface-soft)}
+html[data-theme="dark"] .home-notes textarea{background:var(--field);color:var(--text);border-color:var(--line)}
+html[data-theme="dark"] .home-notes textarea::placeholder{color:var(--muted)}
+
+/* Consistent, data-rich hover tooltips for every chart */
+.chart-tooltip-target{position:relative}
+.chart-tooltip-target::after{
+ content:attr(data-tooltip);
+ position:absolute;
+ left:50%;
+ bottom:calc(100% + 10px);
+ transform:translate(-50%,5px);
+ z-index:80;
+ width:max-content;
+ max-width:min(240px,70vw);
+ padding:8px 11px;
+ border-radius:8px;
+ background:#30272d;
+ color:#fff;
+ border:1px solid #58464f;
+ box-shadow:0 5px 18px #20151d35;
+ font:600 11px/1.35 Inter,system-ui,sans-serif;
+ letter-spacing:0;
+ white-space:normal;
+ text-align:center;
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transition:opacity .14s ease,transform .14s ease,visibility .14s ease;
+}
+.chart-tooltip-target:hover::after,
+.chart-tooltip-target:focus-visible::after{
+ opacity:1;
+ visibility:visible;
+ transform:translate(-50%,0);
+}
+.chart-tooltip-target:hover{z-index:60}
+.home-category-row.chart-tooltip-target::after{bottom:calc(100% + 5px)}
+html[data-theme="dark"] .chart-tooltip-target::after{
+ background:#f4edf1;
+ color:#30252c;
+ border-color:#d8c8d0;
+ box-shadow:0 5px 20px #0008;
+}
+@media(hover:none){
+ .chart-tooltip-target::after{display:none}
+}
