@@ -34,8 +34,8 @@ test("snowball prioritizes the smallest balance while avalanche prioritizes APR"
     { id: "small-low-apr", name: "Small low APR", current_balance_minor: 10000, minimum_payment_minor: 0, apr_basis_points: 0 },
     { id: "large-high-apr", name: "Large high APR", current_balance_minor: 20000, minimum_payment_minor: 0, apr_basis_points: 2400 },
   ];
-  const snowball = simulateDebtPlan(debts, "snowball", 15000);
-  const avalanche = simulateDebtPlan(debts, "avalanche", 15000);
+  const snowball = simulateDebtPlan(debts, "snowball", 21000);
+  const avalanche = simulateDebtPlan(debts, "avalanche", 21000);
 
   assert.equal(snowball.possible, true);
   assert.equal(avalanche.possible, true);
