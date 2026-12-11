@@ -1315,3 +1315,14 @@ html[data-theme="dark"] .chart-tooltip-target::after{
  .home-budget-bars{height:92px;min-height:92px}
  .home-budget-bars span{flex-basis:11px}
 }
+
+/* Normalize typography in both appearances so legacy page-specific colors cannot leak through. */
+html[data-theme="light"] .app-shell :is(h1,h2,h3,h4,h5,p,span,strong,small,label,li,td,th,dt,dd,legend,a,.data-row,.category-row,.budget-category,.calendar-upcoming-row,.calendar-event-entry,.today-coming-row,.today-goal-row),
+html[data-theme="dark"] .app-shell :is(h1,h2,h3,h4,h5,p,span,strong,small,label,li,td,th,dt,dd,legend,a,.data-row,.category-row,.budget-category,.calendar-upcoming-row,.calendar-event-entry,.today-coming-row,.today-goal-row){color:var(--text)}
+html[data-theme="light"] .app-shell :is(.eyebrow,.muted-empty,.card-foot,.welcome-row p,.panel-heading p,.brand-caption,.profile-copy span,.breadcrumb,.nav-label,.workspace-label,.home-empty,.home-left-foot,.calendar-help-text,.calendar-day-preview small,.calendar-upcoming-date,.calendar-event-entry-main small,.today-date,.today-goal-date,.home-note-month,.footer,.muted-icon,.home-chart-legend,.home-left-legend,.trend-legend,.trend-month,.yearly-month),
+html[data-theme="dark"] .app-shell :is(.eyebrow,.muted-empty,.card-foot,.welcome-row p,.panel-heading p,.brand-caption,.profile-copy span,.breadcrumb,.nav-label,.workspace-label,.home-empty,.home-left-foot,.calendar-help-text,.calendar-day-preview small,.calendar-upcoming-date,.calendar-event-entry-main small,.today-date,.today-goal-date,.home-note-month,.footer,.muted-icon,.home-chart-legend,.home-left-legend,.trend-legend,.trend-month,.yearly-month){color:var(--muted)}
+html[data-theme="light"] .app-shell :is(.positive-amount,.income),html[data-theme="dark"] .app-shell :is(.positive-amount,.income){color:var(--chart-income)}
+html[data-theme="light"] .app-shell :is(.primary-button,.submit-button,.auth-submit,.track-spending-button,.brand-mark),
+html[data-theme="dark"] .app-shell :is(.primary-button,.submit-button,.auth-submit,.track-spending-button,.brand-mark){color:#fff!important}
+html[data-theme="light"] .app-shell :is(.success-message,.connection-status.is-online){color:#557a58}
+html[data-theme="dark"] .app-shell :is(.success-message,.connection-status.is-online){color:#b6dfbd}
