@@ -1326,3 +1326,52 @@ html[data-theme="light"] .app-shell :is(.primary-button,.submit-button,.auth-sub
 html[data-theme="dark"] .app-shell :is(.primary-button,.submit-button,.auth-submit,.track-spending-button,.brand-mark){color:#fff!important}
 html[data-theme="light"] .app-shell :is(.success-message,.connection-status.is-online){color:#557a58}
 html[data-theme="dark"] .app-shell :is(.success-message,.connection-status.is-online){color:#b6dfbd}
+
+
+/* Phase 2 — refined setup experience (presentation only; existing actions remain intact) */
+.reference-setup{max-width:1160px;padding:8px 0 54px}
+.reference-setup-heading{position:relative;margin:0 0 24px;padding:26px 30px 25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(115deg,var(--surface-accent),var(--surface));box-shadow:0 8px 28px #34232a08}
+.reference-setup-heading .eyebrow{display:inline-flex;margin-bottom:8px;color:var(--planner-accent);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.reference-setup-heading h2{font-family:'DM Sans',sans-serif;font-size:clamp(25px,3vw,34px);font-weight:750;letter-spacing:-1.1px;line-height:1.15;color:var(--text);margin:0 0 9px}
+.reference-setup-heading p{max-width:720px;font-size:14px;line-height:1.7;color:var(--muted);margin:0}
+.reference-setup-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:16px;margin-bottom:18px}
+.reference-setup-card{margin:0 0 16px;padding:23px 25px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--text);box-shadow:0 5px 18px #30202708;transition:border-color .18s,transform .18s,box-shadow .18s}
+.reference-setup-grid .reference-setup-card{min-height:100%;margin:0}
+.reference-setup-card:hover{border-color:var(--planner-accent-line);box-shadow:0 8px 24px #3020270c}
+.reference-card-kicker{display:block;margin-bottom:11px;color:var(--planner-accent);font-size:10px;font-weight:800;letter-spacing:1.15px}
+.reference-setup-card>strong,.reference-setup-card>div>strong,.reference-section-list strong,.reference-categories-heading>div>strong{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:750;letter-spacing:-.2px;color:var(--text)}
+.reference-setup-card p{font-size:13px;line-height:1.65;color:var(--muted);margin:7px 0 16px}
+.reference-setup-card select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);padding:0 12px;font-size:13px}
+.reference-setup-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reference-setup-fields label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:11px;font-weight:700}
+.reference-setup-fields input{width:100%;height:44px;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);padding:0 12px;font-size:14px}
+.reference-save-button{min-height:42px;margin-top:14px;padding:0 17px}
+.reference-rollover{padding:21px 25px}
+.reference-rollover p{margin-bottom:0;max-width:690px}
+.reference-section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:30px 0 13px}
+.reference-section-title h3{font-family:'DM Sans',sans-serif;font-size:19px;font-weight:750;letter-spacing:-.45px;color:var(--text)}
+.reference-section-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:8px 24px}
+.reference-section-list>div{position:relative;min-width:0;padding:17px 10px 17px 38px;margin:0;border-bottom:1px solid var(--line)}
+.reference-section-list>div:nth-last-child(-n+2){border-bottom:0}
+.reference-section-list>div:before{content:"";position:absolute;left:5px;top:20px;width:22px;height:22px;border-radius:7px;background:var(--planner-accent-soft);box-shadow:inset 0 0 0 1px var(--planner-accent-line)}
+.reference-section-list strong{font-size:13px}
+.reference-section-list p{font-size:12px;line-height:1.65;margin:5px 0 0}
+.reference-category-title{margin-top:32px}
+.reference-category-title p{font-size:12px;color:var(--muted)}
+.reference-categories-card{padding:19px 24px}
+.reference-categories-heading{padding-bottom:15px;border-color:var(--line)}
+.reference-categories-heading p{color:var(--muted)}
+.reference-category-row{min-height:58px;border-color:var(--line)}
+.reference-category-row>strong{color:var(--text);font-size:13px}
+.reference-category-actions .text-button{border-radius:7px}
+.reference-category-actions .text-button:hover:not(:disabled){background:var(--planner-accent-soft);color:var(--planner-accent)}
+.reference-setup-note{display:flex;align-items:center;gap:8px;margin:12px 2px 0;color:var(--muted);font-size:11px}
+.reference-setup-note:before{content:"i";display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--surface-accent);color:var(--muted);font-size:10px;font-weight:800}
+html[data-theme="dark"] .reference-setup-heading{background:linear-gradient(115deg,#382b35,var(--surface));border-color:var(--line)}
+html[data-theme="dark"] .reference-setup-card{background:var(--surface);border-color:var(--line);box-shadow:0 8px 24px #0002}
+html[data-theme="dark"] .reference-setup-card select,html[data-theme="dark"] .reference-setup-fields input{background:var(--field);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .reference-section-list>div{border-color:var(--line)}
+html[data-theme="dark"] .reference-category-row{border-color:var(--line)}
+@media(max-width:850px){.reference-setup-grid{grid-template-columns:1fr 1fr}.reference-section-list{gap:0 12px}}
+@media(max-width:650px){.reference-setup{padding:0 0 36px}.reference-setup-heading{padding:21px 19px;border-radius:16px;margin-bottom:15px}.reference-setup-heading h2{font-size:26px}.reference-setup-heading p{font-size:12px}.reference-setup-grid{grid-template-columns:1fr;gap:12px}.reference-setup-card{padding:19px}.reference-setup-fields{grid-template-columns:1fr 1fr}.reference-section-title{margin-top:24px}.reference-section-list{grid-template-columns:1fr;padding:6px 16px}.reference-section-list>div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}.reference-section-list>div:last-child{border-bottom:0}.reference-categories-card{padding:16px}.reference-categories-heading{align-items:center}.reference-category-actions{gap:2px}.reference-category-actions .text-button{padding:5px 6px;font-size:10px}}
+@media(max-width:390px){.reference-setup-fields{grid-template-columns:1fr}.reference-categories-heading{align-items:flex-start;flex-direction:column}}
