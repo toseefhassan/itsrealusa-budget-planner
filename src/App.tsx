@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import type {FormEvent} from "react";
-import {LayoutDashboard,Sun,Wallet,ReceiptText,Mail,CalendarDays,PiggyBank,Target,CreditCard,ChartNoAxesCombined,Settings,Plus,Search,Trash2,Download,RefreshCw,X,Check,Sparkles,Menu,ArrowUpRight,ArrowDownRight} from "lucide-react";
+import {LayoutDashboard,Sun,Wallet,ReceiptText,Mail,CalendarDays,PiggyBank,Target,CreditCard,ChartNoAxesCombined,Settings,Plus,Search,Trash2,Download,RefreshCw,X,Check,Sparkles,Menu,ArrowUpRight,ArrowDownRight,ShieldCheck,ArrowRight,Globe2,ArrowLeftRight,HelpCircle,ChevronDown} from "lucide-react";
 import {supabase} from "./lib/supabase";
 import {mutateOfflineAware,mutateFinancialOfflineAware,saveSnapshot} from "./lib/offlineStore";
 import {simulateDebtPlan} from "./lib/debtPlan.mjs";
