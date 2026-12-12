@@ -1904,3 +1904,58 @@ html[data-theme="dark"] .debt-focus-badge{background:#49333c;color:#f0c4d1}
 .debt-planner-toggle[aria-expanded="true"] .debt-planner-toggle-action svg{transform:rotate(180deg)}
 .debt-plan-panel{margin-top:12px}
 @media(max-width:520px){.debt-planner-toggle{align-items:flex-start;flex-direction:column;gap:10px}.debt-planner-toggle-action{align-self:flex-end}}
+
+
+/* Debt payoff planner — align the expanded simulator with the app's card system. */
+.debt-planner-disclosure{max-width:1080px;margin:18px auto 30px}
+.debt-planner-toggle{min-height:68px;padding:16px 20px;border:1px solid #eadfe2;border-radius:14px;background:#fffdfd;box-shadow:0 3px 14px #59433005;transition:border-color .18s,box-shadow .18s}
+.debt-planner-toggle:hover{border-color:#d9b8c2;box-shadow:0 5px 18px #9d64700d}
+.debt-planner-toggle>span:first-child{gap:5px}
+.debt-planner-toggle strong{font-size:13px;letter-spacing:-.1px;color:#4a3d42}
+.debt-planner-toggle small{font-size:11px;line-height:1.5;color:#978990}
+.debt-planner-toggle-action{padding:8px 11px;border-radius:9px;background:#f8edf0;color:#a65e75;font-size:10px}
+.debt-plan-panel{padding:22px;margin-top:12px;border:1px solid #eadfe2;border-radius:16px;background:#fffdfd;box-shadow:0 4px 18px #59433008}
+.debt-plan-panel .panel-heading{align-items:center;padding-bottom:18px;border-bottom:1px solid #f0e7e9}
+.debt-plan-panel .panel-heading h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;letter-spacing:-.2px;color:#493b40}
+.debt-plan-panel .panel-heading p{margin:5px 0 0;font-size:11px;line-height:1.55;color:#988b90}
+.debt-plan-panel .panel-heading select{min-height:40px;max-width:260px;padding:0 34px 0 12px;border:1px solid #e9dfe2;border-radius:10px;background:#fff;color:#65545b;font:inherit;font-size:11px;outline:none}
+.debt-extra-field{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 0;padding:15px 16px;border:1px solid #efe4e7;border-radius:12px;background:#fcf7f8;color:#66565d;font-size:11px;font-weight:700}
+.debt-extra-field input{width:190px;height:40px;padding:0 12px;border:1px solid #e5d5db;border-radius:9px;background:#fff;color:#493b40;font:inherit;font-size:13px;font-weight:700;text-align:right;outline:none;transition:border-color .15s,box-shadow .15s}
+.debt-extra-field input:focus,.debt-plan-panel .panel-heading select:focus{border-color:#c9879b;box-shadow:0 0 0 3px #c9879b20}
+.debt-plan-panel>.budget-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.debt-plan-panel>.budget-metrics>div{min-height:88px;justify-content:center;padding:16px 18px;border:1px solid #efe5e7;border-radius:12px;background:#fff}
+.debt-plan-panel>.budget-metrics>div:first-child{background:#fbf1f3;border-color:#f1dfe4}
+.debt-plan-panel>.budget-metrics span{font-size:10px;letter-spacing:.15px;color:#998b91}
+.debt-plan-panel>.budget-metrics strong{font-size:21px;line-height:1.25;letter-spacing:-.45px;color:#4b3c42}
+.debt-plan-list{overflow:hidden;border:1px solid #eee5e7;border-radius:12px;background:#fff}
+.debt-plan-row{min-height:68px;padding:13px 16px;border-bottom:1px solid #f1e9eb}
+.debt-plan-row:last-child{border-bottom:0}
+.debt-priority{flex-basis:30px;height:30px;background:#f8e9ed;color:#a65e75;font-size:11px}
+.debt-plan-copy strong{font-size:12px;color:#51434a}
+.debt-plan-copy span,.debt-plan-result span{font-size:10px;color:#9a8d92}
+.debt-plan-result strong{font-size:11px;color:#51434a}
+.debt-plan-panel> .muted-empty{margin:15px 2px 0;padding:12px 14px;border-radius:10px;background:#faf6f4;color:#958a85;font-size:10px;line-height:1.65}
+.debt-plan-panel .auth-message{margin-top:12px}
+html[data-theme="dark"] .debt-planner-toggle{background:var(--surface);border-color:var(--line);box-shadow:none}
+html[data-theme="dark"] .debt-planner-toggle strong,html[data-theme="dark"] .debt-plan-panel .panel-heading h2,html[data-theme="dark"] .debt-extra-field,html[data-theme="dark"] .debt-plan-copy strong,html[data-theme="dark"] .debt-plan-result strong{color:var(--text)}
+html[data-theme="dark"] .debt-planner-toggle small,html[data-theme="dark"] .debt-plan-panel .panel-heading p,html[data-theme="dark"] .debt-plan-copy span,html[data-theme="dark"] .debt-plan-result span{color:var(--muted)}
+html[data-theme="dark"] .debt-planner-toggle-action{background:var(--field);color:var(--planner-accent)}
+html[data-theme="dark"] .debt-plan-panel{background:var(--surface);border-color:var(--line);box-shadow:none}
+html[data-theme="dark"] .debt-plan-panel .panel-heading{border-color:var(--line)}
+html[data-theme="dark"] .debt-plan-panel .panel-heading select,html[data-theme="dark"] .debt-extra-field input{background:var(--field);border-color:var(--line);color:var(--text)}
+html[data-theme="dark"] .debt-extra-field{background:var(--field);border-color:var(--line)}
+html[data-theme="dark"] .debt-plan-panel>.budget-metrics>div,html[data-theme="dark"] .debt-plan-list{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .debt-plan-panel>.budget-metrics>div:first-child{background:var(--field);border-color:var(--line)}
+html[data-theme="dark"] .debt-plan-panel>.budget-metrics span{color:var(--muted)}
+html[data-theme="dark"] .debt-plan-panel>.budget-metrics strong{color:var(--text)}
+html[data-theme="dark"] .debt-plan-row{border-color:var(--line)}
+html[data-theme="dark"] .debt-plan-panel>.muted-empty{background:var(--field);color:var(--muted)}
+@media(max-width:700px){
+ .debt-plan-panel{padding:16px}
+ .debt-plan-panel .panel-heading{align-items:stretch;flex-direction:column}
+ .debt-plan-panel .panel-heading select{max-width:none;width:100%}
+ .debt-extra-field{align-items:stretch;flex-direction:column;gap:9px}
+ .debt-extra-field input{width:100%;text-align:left}
+ .debt-plan-panel>.budget-metrics{grid-template-columns:1fr}
+ .debt-plan-panel>.budget-metrics>div{min-height:74px}
+}
