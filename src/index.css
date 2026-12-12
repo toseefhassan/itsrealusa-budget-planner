@@ -1806,3 +1806,7 @@ html[data-theme="dark"] .savings-progress-track{background:#49333c}
  .savings-fund-actions{justify-content:flex-start;flex-wrap:wrap}
  .savings-progress-track{height:11px}
 }
+
+
+/* The Savings screen owns its page title and primary action; avoid duplicating the global welcome header. */
+.content:has(.savings-page)>.welcome-row{display:none!important}
