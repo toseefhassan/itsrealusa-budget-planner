@@ -1862,3 +1862,32 @@ html[data-theme="dark"] .debt-progress-track{background:#49333c}
 
 /* Debt has its own title and primary action; suppress the generic page welcome header. */
 .content:has(.debt-page)>.welcome-row{display:none!important}
+
+
+/* Debt page refinements to match the supplied "Paying it down" reference */
+.debt-page-heading h2{font-size:32px}
+.debt-account-title{display:flex;align-items:center;gap:10px;min-width:0}
+.debt-focus-badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;background:#f8e7ec;color:#a65370;font-size:9px;font-weight:800;white-space:nowrap}
+.debt-focus-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;margin:0 0 16px;border:1px solid #eadfe2;border-radius:15px;background:var(--surface)}
+.debt-focus-panel>div:first-child{display:flex;flex-direction:column;gap:4px}
+.debt-focus-panel>div:first-child strong{font-size:13px;color:var(--text)}
+.debt-focus-panel>div:first-child span{font-size:11px;color:var(--muted)}
+.debt-focus-options{display:flex;align-items:center;gap:5px;padding:4px;border-radius:11px;background:var(--field)}
+.debt-focus-options button{border:0;border-radius:8px;background:transparent;padding:9px 12px;color:var(--muted);font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.debt-focus-options button.is-active{background:var(--surface);color:var(--planner-accent);box-shadow:0 1px 4px #24151b12}
+.debt-account-title h3{margin:0}
+.debt-account-card .debt-account-balance{margin:4px 0 12px}
+.debt-account-card .debt-account-balance strong{font-size:15px}
+.debt-account-card .debt-account-balance span{font-size:12px}
+.debt-account-card .debt-progress-meta{margin-top:8px}
+.debt-account-card .debt-progress-meta strong{font-size:11px;color:var(--text);font-weight:700}
+html[data-theme="dark"] .debt-focus-panel{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .debt-focus-options{background:var(--field)}
+html[data-theme="dark"] .debt-focus-options button.is-active{background:var(--surface);box-shadow:none}
+html[data-theme="dark"] .debt-focus-badge{background:#49333c;color:#f0c4d1}
+@media(max-width:760px){
+ .debt-focus-panel{align-items:flex-start;flex-direction:column;gap:12px}
+ .debt-focus-options{width:100%}
+ .debt-focus-options button{flex:1;padding:9px 7px;font-size:9px}
+ .debt-account-title{flex-wrap:wrap}
+}
