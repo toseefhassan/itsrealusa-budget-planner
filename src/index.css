@@ -2095,3 +2095,19 @@ html[data-theme="dark"] .content:has(> .envelopes-page) .home-month-control{
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* Home: use the same canvas-level month navigation as Envelopes. */
+.content:has(> .home-month-control) > .home-month-control{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0 0 22px!important;
+}
+html[data-theme="dark"] .content:has(> .home-month-control) > .home-month-control{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
