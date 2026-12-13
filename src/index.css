@@ -2111,3 +2111,11 @@ html[data-theme="dark"] .content:has(> .home-month-control) > .home-month-contro
   border:0!important;
   box-shadow:none!important;
 }
+
+
+/* Keep the Track spending label and icon white in light mode too. */
+html[data-theme="light"] .app-shell .track-spending-button,
+html[data-theme="light"] .app-shell .track-spending-button span,
+html[data-theme="light"] .app-shell .track-spending-button svg{
+  color:#fff!important;
+}
