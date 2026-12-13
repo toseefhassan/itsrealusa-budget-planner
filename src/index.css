@@ -2077,3 +2077,21 @@ html[data-theme="dark"] .env-month-control{
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Envelopes: the month picker belongs to the page canvas, not a surface card. */
+.envelopes-page > .home-month-control,
+.content:has(> .envelopes-page) .home-month-control{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0 0 22px!important;
+}
+html[data-theme="dark"] .envelopes-page > .home-month-control,
+html[data-theme="dark"] .content:has(> .envelopes-page) .home-month-control{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
