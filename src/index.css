@@ -1959,3 +1959,88 @@ html[data-theme="dark"] .debt-plan-panel>.muted-empty{background:var(--field);co
  .debt-plan-panel>.budget-metrics{grid-template-columns:1fr}
  .debt-plan-panel>.budget-metrics>div{min-height:74px}
 }
+
+
+/* Envelopes — full monthly budget workspace */
+.content:has(.envelopes-page)>.welcome-row{display:none!important}
+.envelopes-page{width:100%;max-width:1080px;margin:0 auto;padding:7px 0 34px;color:var(--text)}
+.envelopes-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 20px}
+.envelopes-heading h2{margin:3px 0 5px;font:600 32px/1.2 'Playfair Display',Georgia,serif;letter-spacing:-.4px}
+.envelopes-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.envelopes-primary,.env-empty button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 17px;border:0;border-radius:24px;background:var(--planner-accent);color:#fff;font-size:11px;font-weight:750;cursor:pointer;white-space:nowrap}
+.envelopes-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.envelopes-summary article{display:flex;min-height:104px;flex-direction:column;justify-content:center;gap:6px;padding:16px 19px;border-radius:15px;min-width:0}
+.envelopes-summary article>span{font-size:11px;font-weight:700;color:#806f73}
+.envelopes-summary article>strong{font:600 26px/1.2 'Playfair Display',Georgia,serif;color:#352b2f;overflow-wrap:anywhere}
+.envelopes-summary article>small{font-size:10px;color:#8e7e84}
+.env-summary-income{background:#eaf2e8}.env-summary-spent{background:#fae9ed}.env-summary-left{background:#f7eaf0}
+.env-money-overview,.env-quick-card,.env-category-card,.env-secondary-card,.env-notes-card{border:1px solid #eee3e6;border-radius:15px;background:var(--surface);box-shadow:0 2px 10px #3d263008}
+.env-money-overview{padding:17px 19px;margin-bottom:14px}
+.env-section-title,.env-spending-heading,.env-category-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.env-section-title h3,.env-quick-card h3,.env-spending-heading h3,.env-notes-card h3{margin:0;font:600 18px/1.25 'Playfair Display',Georgia,serif;color:var(--text)}
+.env-section-title p,.env-quick-card p,.env-spending-heading p,.env-notes-card p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.env-section-total{font-size:14px;font-weight:800;color:var(--text)}
+.env-income-row,.env-linked-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.env-income-row:last-child,.env-linked-row:last-child{border-bottom:0}
+.env-income-row>div,.env-linked-row>span{display:flex;flex-direction:column;gap:3px}
+.env-income-row strong,.env-linked-row strong{font-size:11px;color:var(--text)}
+.env-income-row small{font-size:9px;color:var(--muted)}
+.env-muted{margin:12px 0 2px;color:var(--muted);font-size:10px;line-height:1.6}
+.env-quick-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;margin-bottom:23px;background:#fffafb}
+.env-quick-card h3{font-size:16px;margin-top:4px}
+.env-quick-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+.env-quick-actions button,.env-category-tools button,.env-category-tools button,.env-envelope-actions button,.env-transaction-row button,.env-secondary-card .env-section-title>button{border:0;background:#f8edf0;color:#a45f75;border-radius:8px;padding:8px 10px;font-size:9px;font-weight:750;cursor:pointer;white-space:nowrap}
+.env-quick-actions button{display:inline-flex;align-items:center;gap:5px}
+.env-spending-heading{margin:0 0 12px}
+.env-spending-heading h3{font-size:21px}
+.env-category-count{font-size:10px;color:var(--muted)}
+.env-category-list{display:flex;flex-direction:column;gap:12px}
+.env-category-card{padding:17px 19px 13px}
+.env-category-header{align-items:flex-start;margin-bottom:11px}
+.env-category-header h4{margin:0;font:600 16px/1.3 'Playfair Display',Georgia,serif;color:var(--text)}
+.env-category-header small{display:block;margin-top:3px;font-size:9px;color:var(--muted)}
+.env-category-tools{display:flex;gap:6px;flex-wrap:wrap}
+.env-category-tools button{padding:6px 8px;background:transparent;color:var(--muted);font-weight:600}
+.env-category-budget{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;font-size:10px;color:var(--muted)}
+.env-category-budget strong{font-size:11px;color:var(--text)}
+.env-category-track,.env-envelope-track{height:8px;overflow:hidden;border-radius:99px;background:#f6e9ed}
+.env-category-track>span,.env-envelope-track>span{display:block;height:100%;border-radius:99px;background:var(--planner-accent);transition:width .2s ease}
+.env-category-track>span.is-over,.env-envelope-track>span.is-over{background:#c96e73}
+.env-category-progress-label{display:flex;justify-content:space-between;gap:10px;margin-top:5px;font-size:9px;color:var(--muted)}
+.env-envelope-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0 9px;margin-top:3px;border-bottom:1px solid var(--line)}
+.env-envelope-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.env-envelope-copy strong{font-size:10px;color:var(--text)}
+.env-envelope-copy span{font-size:9px;color:var(--muted)}
+.env-envelope-actions{display:flex;align-items:center;gap:10px}
+.env-envelope-actions button{border:0;background:none;padding:2px 0;color:var(--muted);font-size:9px;cursor:pointer}
+.env-envelope-actions button:hover,.env-category-tools button:hover{color:var(--planner-accent)}
+.env-envelope-track{grid-column:1/-1;height:5px}
+.env-transaction-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.env-transaction-row>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.env-transaction-row>div strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:var(--text)}
+.env-transaction-row small{font-size:9px;color:var(--muted)}
+.env-transaction-row>strong{font-size:10px;color:var(--text);white-space:nowrap}
+.env-transaction-row>strong.is-refund{color:#638c6b}
+.env-transaction-row button{padding:5px 7px;background:transparent;color:var(--muted)}
+.env-empty{display:flex;min-height:175px;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:1px dashed #e5cfd6;border-radius:15px;background:var(--surface);color:var(--muted);text-align:center;padding:22px}
+.env-empty>svg{color:var(--planner-accent)}.env-empty strong{font:600 18px 'Playfair Display',Georgia,serif;color:var(--text)}.env-empty span{font-size:10px}
+.env-empty button{margin-top:5px}
+.env-secondary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.env-secondary-card{padding:16px 18px}
+.env-secondary-card .env-section-title h3{font-size:17px}
+.env-secondary-card .env-section-title>button{padding:6px 9px}
+.env-notes-card{padding:17px 19px;margin-top:14px}
+.env-notes-card textarea{display:block;width:100%;min-height:90px;resize:vertical;margin-top:12px;padding:12px;border:1px solid #eee3e6;border-radius:10px;background:var(--field);color:var(--text);font:inherit;font-size:11px;outline:none}
+.env-notes-card textarea:focus{border-color:var(--planner-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--planner-accent) 15%,transparent)}
+.env-footnote{margin:13px 2px 0;color:var(--muted);font-size:9px;line-height:1.6}
+html[data-theme="dark"] .envelopes-summary article>span{color:#d1bfc5}
+html[data-theme="dark"] .envelopes-summary article>strong{color:#f4e9ed}
+html[data-theme="dark"] .env-summary-income{background:#26372e}
+html[data-theme="dark"] .env-summary-spent,html[data-theme="dark"] .env-summary-left{background:#392b32}
+html[data-theme="dark"] .env-quick-card{background:var(--surface)}
+html[data-theme="dark"] .env-money-overview,html[data-theme="dark"] .env-quick-card,html[data-theme="dark"] .env-category-card,html[data-theme="dark"] .env-secondary-card,html[data-theme="dark"] .env-notes-card{border-color:var(--line);box-shadow:none}
+html[data-theme="dark"] .env-quick-actions button,html[data-theme="dark"] .env-category-tools button,html[data-theme="dark"] .env-secondary-card .env-section-title>button{background:var(--field);color:var(--planner-accent)}
+html[data-theme="dark"] .env-category-track,html[data-theme="dark"] .env-envelope-track{background:#49333c}
+html[data-theme="dark"] .env-notes-card textarea{border-color:var(--line)}
+@media(max-width:760px){.envelopes-page{padding:5px 0 25px}.envelopes-heading{align-items:flex-start;margin-bottom:15px}.envelopes-heading h2{font-size:27px}.envelopes-summary{gap:8px}.envelopes-summary article{min-height:88px;padding:12px;border-radius:12px}.envelopes-summary article>strong{font-size:21px}.env-quick-card{align-items:flex-start;flex-direction:column}.env-quick-actions{justify-content:flex-start}.env-category-card{padding:15px 13px}.env-category-header{flex-direction:column}.env-category-tools{width:100%;justify-content:flex-start}.env-secondary-grid{grid-template-columns:1fr}}
+@media(max-width:440px){.envelopes-summary{grid-template-columns:1fr}.envelopes-summary article{min-height:72px}.envelopes-summary article>strong{font-size:23px}.env-section-title h3,.env-spending-heading h3{font-size:18px}.env-category-budget{font-size:9px}}
