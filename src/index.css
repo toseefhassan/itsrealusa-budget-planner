@@ -2061,3 +2061,19 @@ html[data-theme="dark"] .env-month-tabs button:hover{background:var(--field)}
 @media(max-width:560px){.env-month-control{padding:9px}.env-month-tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.env-month-tabs button{padding:8px 3px}.env-month-year span{font-size:8px}}
 
 .env-date-hint{display:block;margin-top:5px;color:var(--muted);font-size:9px;line-height:1.4}
+
+
+/* Envelopes month navigation: flush with the page background, like Home */
+.env-month-control{
+  margin:0 0 17px!important;
+  padding:0 0 12px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html[data-theme="dark"] .env-month-control{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
